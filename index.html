@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DAINEDU 실행 보드</title>
-<meta name="claude:search" content="Vender como loco의 8단계 판매 시스템을 어학원 실무 To-do로 바꾼 실행 보드입니다. 단기·중기·장기 기간별 업무를 체크하고, 유튜브·인스타그램·틱톡·뉴스레터·블로그 채널을 하나의 퍼널로 연결해 실행합니다. 주간 콘텐츠 루틴, 드림 바이어·오퍼 캔버스, 단위 경제학 계산기, 주간 KPI 기록이 들어 있는 칸반형 프로젝트 플래너입니다.">
+<meta name="claude:search" content="Vender como loco의 8단계 판매 시스템을 어학원 실무 To-do로 바꾼 실행 보드입니다. 단기·중기·장기 기간별 업무를 체크하고, 유튜브·인스타그램·틱톡·뉴스레터·블로그 채널을 하나의 퍼널로 연결해 실행합니다. 유튜브·틱톡·인스타그램·블로그의 일별·주별·월별 콘텐츠 기획안(2027년 54주 주제와 채널별 제목), 주간 콘텐츠 루틴, 드림 바이어·오퍼 캔버스, 단위 경제학 계산기, 주간 KPI 기록이 들어 있는 칸반형 프로젝트 플래너입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +48,7 @@ nav.tabs a:hover:not(.on){color:var(--ink)}
   <a href="#today" data-v="today">오늘</a>
   <a href="#board" data-v="board">기간별 To-do</a>
   <a href="#funnel" data-v="funnel">8단계 퍼널</a>
+  <a href="#plan" data-v="plan">콘텐츠 기획</a>
   <a href="#channels" data-v="channels">채널 허브</a>
   <a href="#routine" data-v="routine">주간 루틴</a>
   <a href="#tools" data-v="tools">실행 도구</a>
@@ -125,6 +126,7 @@ label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
     <div class="panel"><h3 style="font-size:18px;margin-bottom:6px">채널별 준비도</h3><div id="chProg"></div></div>
     <div class="panel"><h3 style="font-size:18px;margin-bottom:6px">원장님이 직접 할 4% 업무 (미완료)</h3><ul class="tl" id="fourList"></ul></div>
   </div>
+  <div class="panel" style="margin-top:16px"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between"><h3 style="font-size:18px">오늘 발행할 콘텐츠</h3><a href="#plan" style="font-weight:600;color:var(--acc)">콘텐츠 기획안 전체 보기 →</a></div><div id="todayContent"></div></div>
 </section>
 
 <!-- ================= 기간별 To-do ================= -->
@@ -375,6 +377,60 @@ th{font-size:13px;color:var(--mute);font-weight:600}
   </div>
 </section>
 
+<!-- ================= 콘텐츠 기획 ================= -->
+<style>
+.pm{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pm button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 18px;font-weight:700;min-height:44px}
+.pm button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.months{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.mon{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mon.cur{border:2px solid var(--acc)}
+.mon .mm{font-size:13px;font-weight:700;color:var(--acc)}
+.mon h3{font-size:20px;margin:4px 0 8px}
+.mon dl{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:5px 10px;font-size:14px}
+.mon dt{color:var(--mute);font-weight:700}.mon dd{margin:0}
+.mon .wl{list-style:none;padding:0;margin:12px 0 0;border-top:1px solid var(--line)}
+.mon .wl button{all:unset;cursor:pointer;display:flex;gap:10px;width:100%;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.mon .wl button:hover{color:var(--acc)}
+.mon .wl span{flex:none;width:3.6em;color:var(--mute);font-variant-numeric:tabular-nums}
+.wkhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:end;background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.wkhead .lb{font-size:13px;font-weight:700;color:var(--acc)}
+.wkhead h3{font-size:clamp(22px,3vw,32px);margin-top:4px}
+.wkhead p{margin:6px 0 0;font-size:14.5px;opacity:.8}
+.wkhead .nav{display:flex;gap:6px;flex-wrap:wrap}
+.wkhead .nav button{border:1px solid #ffffff40;background:transparent;color:inherit;border-radius:10px;padding:8px 12px;min-height:44px;font-weight:600}
+@media(max-width:700px){.wkhead{grid-template-columns:minmax(0,1fr)}}
+.pch{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.pcc{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pcc>h4{margin:0;background:var(--c);color:#fff;padding:10px 14px;font-size:16px;display:flex;justify-content:space-between}
+.pcc>h4 span{font-weight:500;opacity:.85;font-size:13px}
+.pit{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.pit:first-of-type{border-top:0}
+.pit .ck{width:24px;height:24px}
+.pit .dl{flex:none;width:2.6em;font-weight:700}
+.pit small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.pit.done b{text-decoration:line-through;color:var(--mute)}
+.pit.off{color:var(--mute)}
+.dcard{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:14px 16px}
+.dcard .top2{display:flex;gap:10px;align-items:flex-start}
+.dcard h4{margin:0;font-size:17px;line-height:1.35}
+.dcard .fm{font-size:13px;font-weight:700;color:var(--c)}
+.dcard .spec{margin-top:8px;font-size:14px;color:var(--mute)}
+.shoot{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:10px}
+.shoot div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}
+.shoot b{display:block;font-size:13px;color:var(--acc)}
+</style>
+<section class="view" id="v-plan">
+  <div class="h2row"><h2>콘텐츠 기획안</h2><span class="muted">유튜브·인스타그램·틱톡·블로그 — 주제 하나로 한 주를 운영합니다</span></div>
+  <div class="pm" id="pm">
+    <button data-pm="day">일별</button>
+    <button data-pm="week">주별</button>
+    <button data-pm="month">월별</button>
+  </div>
+  <div id="pbody"></div>
+  <p class="note">발행 시각은 출발점입니다. 4주 뒤 각 채널 분석에서 반응이 좋은 시간대로 옮기세요. 모든 링크에는 채널 표시(?src=yt·ig·tt·blog)를 붙이고, 썸네일·자막·캡션에는 화상수업 표현을 쓰지 않습니다.</p>
+</section>
+
 </main>
 
 <!-- ================= 상세 패널 ================= -->
@@ -597,7 +653,7 @@ const GOAL = 10000000;
 
 /* ---------- 상태 ---------- */
 const KEY = "dainedu-todo-v1";
-let S = {done:{},sub:{},memo:{},custom:[],rt:{},kpi:{},canv:{},topic:{},per:null,fch:[],ff:"",f4:false,hide:false,tool:"dream",seg:"A"};
+let S = {done:{},sub:{},memo:{},custom:[],rt:{},kpi:{},canv:{},topic:{},per:null,fch:[],ff:"",f4:false,hide:false,tool:"dream",seg:"A",pc:{},pm:"day"};
 const blank = JSON.parse(JSON.stringify(S));
 function load(d){
   let x = d && d.done ? d : null;
@@ -641,6 +697,7 @@ function rToday(){
   $("chProg").innerHTML = Object.entries(CH).map(([k,v])=>{const a=all().filter(x=>x.c.includes(k));const n=pct(a);return `<div class="prow" style="grid-template-columns:7.5em minmax(0,1fr) 3.4em"><span>${v.n}</span><div class="bar" style="--c:${v.c}"><i style="width:${n}%"></i></div><b>${n}%</b></div>`}).join("");
   const four = all().filter(x=>x.k&&!S.done[x.id]).sort((a,b)=>pd(SLOT[a.s].a)-pd(SLOT[b.s].a)).slice(0,6);
   $("fourList").innerHTML = four.length?four.map(taskLi).join(""):'<li class="muted">남은 4% 업무가 없습니다.</li>';
+  rTodayContent();
 }
 
 /* ---------- 보드 ---------- */
@@ -775,8 +832,157 @@ function rKpi(){
   $("kTable").innerHTML = `<thead><tr><th>주 (월요일)</th>${KF.map(f=>`<th>${esc(f[1].replace(/ \(.*\)/,""))}</th>`).join("")}<th>상담→결제</th></tr></thead><tbody>${keys.slice().reverse().map(k=>{const x=S.kpi[k];const cv=x.call>0?Math.round((x.pay||0)/x.call*100)+"%":"—";return `<tr><td>${esc(k)}</td>${KF.map(f=>`<td>${x[f[0]]!=null&&x[f[0]]!==""?Number(x[f[0]]).toLocaleString("ko-KR"):"—"}</td>`).join("")}<td>${cv}</td></tr>`}).join("")||`<tr><td colspan="${KF.length+2}" class="muted">기록 없음</td></tr>`}</tbody>`;
 }
 
+/* ---------- 콘텐츠 기획 데이터 ---------- */
+/* 주제: t 주제 · y 유튜브 롱폼 · s 숏폼 3편(쇼츠·릴스·틱톡 공통) · c 인스타 캐러셀 · b 블로그 2편 · h 틱톡 전용 훅 2편 */
+const WT = [
+{t:"새해엔 스페인어, 진짜 시작할 수 있을까?",y:"스페인어 독학, 무엇부터 해야 할까? 현지 10년 강사의 90일 로드맵",s:["스페인어를 3주 만에 포기하는 진짜 이유","하루 20분이면 되는 이유","첫날 외울 문장 딱 3개"],c:"2027 스페인어 시작 체크리스트 7",b:["스페인어 독학 순서 총정리 (0→A1)","스페인어 공부 계획표 90일 (무료 PDF)"],h:["새해 목표에 스페인어 넣은 사람만 보세요","새해 인사, ¡Feliz Año Nuevo! 다음에 붙일 한마디"]},
+{t:"스페인어권의 연말과 새해",y:"자정에 포도 12알? 스페인·중남미의 새해 풍경",s:["자정에 포도 12알을 먹는 나라","새해에 노란 속옷을 입는 나라들","¡Próspero Año Nuevo! 발음 30초"],c:"스페인어 새해 인사 10가지",b:["스페인어 새해 인사말 모음 (발음 포함)","스페인 새해 전통 Las doce uvas"],h:["0시에 포도 12알, 다 못 먹으면?","칠레에서 맞은 새해, 제가 놀란 것"]},
+{t:"발음, 첫 주에 잡기",y:"스페인어 발음 완전 정복: 알파벳과 ㄲ·ㄸ·ㅃ 소리",s:["스페인어 p·t·k는 ㅃ·ㄸ·ㄲ에 가깝다","r과 rr 차이 30초","h는 소리가 나지 않습니다"],c:"한국인이 자주 틀리는 스페인어 발음 6",b:["스페인어 알파벳 발음 총정리","스페인어 r·rr 발음 연습법"],h:["taco를 '타코'라고 읽으면 생기는 일","스페인어 h는 왜 안 읽을까?"]},
+{t:"인사와 자기소개",y:"스페인어 자기소개 완성: 이름·나이·직업·취미 한 번에",s:["Me llamo와 Soy 차이","나이는 tener로 말해요","¿Qué tal?에 답하는 3가지"],c:"자기소개 템플릿 (그대로 바꿔 쓰기)",b:["스페인어 자기소개 예문 10개","스페인어 인사말 상황별 정리"],h:["¿Qué tal?에 Sí라고 답하면 어색한 이유","스페인어로 나이 말할 때 쓰는 동사는?"]},
+{t:"ser와 estar, 왜 두 개일까",y:"ser vs estar 10분 정리: 질문 하나로 구분하기",s:["Soy aburrido와 Estoy aburrido","장소는 왜 estar일까","ser·estar 퀴즈 3문제"],c:"ser·estar 한 장 요약",b:["ser estar 차이 쉽게 정리","estar 용법 예문 20개"],h:["Soy aburrido라고 하면 생기는 오해","스페인어에 be동사가 두 개인 이유"]},
+{t:"현재형 규칙 동사변화",y:"스페인어 현재형 동사변화: -ar·-er·-ir 한 번에 끝내기",s:["-ar 동사 6가지 형태 30초","주어를 빼도 되는 이유","hablar 변화 리듬으로 외우기"],c:"규칙 동사 현재형 표",b:["스페인어 현재형 규칙 동사변화 표","스페인어 동사변화 외우는 법"],h:["스페인어는 왜 주어를 생략할까?","동사 하나가 여섯 가지로 바뀌는 언어"]},
+{t:"하루 20분 루틴 만들기",y:"직장인·학생을 위한 하루 20분 스페인어 루틴",s:["출근길 5분 듣기","자기 전 3문장 쓰기","주말 10분 복습법"],c:"20분 루틴 주간표",b:["스페인어 공부 루틴 하루 20분","스페인어 독학 자료 고르는 기준"],h:["하루 20분으로 A1이 될까?","작심삼일을 끊는 스페인어 공부법"]},
+{t:"국제학교 스페인어 성적, 어디서 막히나",y:"국제학교·IGCSE 스페인어 성적 올리는 7가지 방법",s:["말하기 시험 첫 문장 공식","쓰기에서 감점되는 3가지","단어보다 중요한 연결어"],c:"IGCSE 스페인어 말하기 체크리스트",b:["IGCSE 스페인어 0530 시험 구성","국제학교 스페인어 공부법 (학부모용)"],h:["국제학교 학부모님, 이것만 확인하세요","말하기 점수를 올리는 연결어 5개"]},
+{t:"필수 불규칙 동사 10개",y:"스페인어 필수 불규칙 동사 10개: ir·tener·hacer·poder…",s:["ir 변화 30초","tener que는 '~해야 한다'","hacer로 날씨 말하기"],c:"불규칙 동사 10 카드",b:["스페인어 불규칙 동사 현재형 정리","tener que 용법과 예문"],h:["이 동사 10개면 회화 절반이 해결됩니다","Hace frío에 hacer가 들어가는 이유"]},
+{t:"신학기 준비 — 교실 스페인어",y:"신학기 스페인어 수업, 첫 달에 앞서가는 법",s:["교실 스페인어 10문장","선생님께 질문하는 법","숙제 관련 표현 3개"],c:"교실에서 쓰는 스페인어 20",b:["교실 스페인어 표현 모음","스페인어 수업 예습하는 방법"],h:["수업 시간에 바로 쓰는 스페인어","¿Cómo se dice…? 하나면 됩니다"]},
+{t:"FLEX 스페인어 알아보기",y:"FLEX 스페인어 완전 분석: 구성·점수·준비 순서",s:["FLEX 듣기 함정 1가지","읽기 시간 관리법","FLEX와 DELE 30초 비교"],c:"FLEX 준비 4주 계획",b:["FLEX 스페인어 시험 구성과 준비법","FLEX와 DELE 차이 비교"],h:["취업용 스페인어 시험, 무엇을 봐야 할까?","FLEX 점수를 올리는 읽기 순서"]},
+{t:"과거형 1 — 단순과거",y:"스페인어 단순과거(pretérito indefinido) 쉽게 끝내기",s:["어제 한 일 말하기","ayer·anoche·la semana pasada","fui는 ir과 ser 둘 다"],c:"단순과거 규칙표",b:["스페인어 단순과거 규칙 변화","스페인어 과거형 예문 30개"],h:["fui가 '갔다'이자 '였다'인 이유","어제 한 일을 스페인어로 말해 보기"]},
+{t:"과거형 2 — 불완료과거와 차이",y:"단순과거 vs 불완료과거: 사진과 동영상으로 이해하기",s:["사진과 동영상 비유","어릴 때 습관은 불완료과거","이야기 배경 깔기"],c:"두 과거형 비교 한 장",b:["스페인어 불완료과거 용법","단순과거·불완료과거 차이 정리"],h:["스페인어 과거형이 두 개인 이유","Cuando era niño…로 시작해 보세요"]},
+{t:"시험 단골 문법 — gustar·대명사",y:"스페인어 중간고사 대비: 자주 나오는 문법 5",s:["시험 단골 gustar","목적대명사 순서","의문사 총정리"],c:"중간고사 직전 요약",b:["gustar 동사 용법 정리","스페인어 목적대명사 순서"],h:["Me gusta가 '나는 좋아한다'가 아닌 이유","시험에 꼭 나오는 스페인어 문법 1위"]},
+{t:"숫자·시간·날짜",y:"스페인어 숫자·시간·날짜 한 번에",s:["¿Qué hora es? 시간 묻기","15와 16 헷갈림 해결","날짜 읽는 순서"],c:"숫자 1~100 표",b:["스페인어 숫자 읽기 1~1000","스페인어 시간 말하기"],h:["스페인어로 '1시'만 단수인 이유","가격 듣기 연습 30초"]},
+{t:"DELE 레벨 고르기",y:"DELE A1~C2 레벨 고르는 법과 시험 구성",s:["내 레벨 자가진단 3문제","A2와 B1의 차이","합격 기준 30초"],c:"DELE 레벨별 특징",b:["DELE 레벨 선택 가이드","DELE 시험 일정 확인과 접수 방법"],h:["DELE, 어떤 레벨부터 봐야 할까?","DELE 자격증은 유효기간이 없습니다"]},
+{t:"DELE 듣기·읽기 전략",y:"DELE 듣기·읽기 점수 올리는 전략 5가지",s:["듣기 전에 문제부터 읽기","오답 보기의 함정","읽기 시간 배분"],c:"듣기·읽기 실전 팁 카드",b:["DELE A2 듣기 공략법","DELE 독해 시간 관리"],h:["DELE 듣기, 이렇게 하면 한 번 더 들립니다","보기에 나온 단어가 함정인 이유"]},
+{t:"DELE 쓰기",y:"DELE 쓰기 만점 구조: 이메일·짧은 글 템플릿",s:["이메일 첫 문장 공식","연결어 5개로 문단 잇기","감점 1순위 실수"],c:"DELE 쓰기 템플릿",b:["DELE 작문 템플릿 A2·B1","스페인어 이메일 쓰는 법"],h:["DELE 쓰기, 이 구조만 외우세요","Querido와 Estimado 차이"]},
+{t:"DELE 말하기",y:"DELE 말하기 시험 실전 시뮬레이션",s:["발표 1분 구조","모르는 단어 돌려 말하기","감독관 질문 받아치기"],c:"말하기 생존 표현 12",b:["DELE 말하기 준비 방법","스페인어 말하기 연결 표현"],h:["DELE 말하기에서 말문이 막혔을 때","¿Puede repetir? 써도 될까?"]},
+{t:"멕시코의 5월 5일",y:"Cinco de Mayo는 멕시코 독립기념일이 아니다?",s:["Cinco de Mayo 30초 역사","멕시코 독립기념일은 9월 16일","멕시코 스페인어 표현 3개"],c:"멕시코 스페인어 vs 스페인 스페인어",b:["Cinco de Mayo 유래","멕시코 스페인어 특징"],h:["5월 5일, 멕시코에선 무슨 날?","¿Qué onda?는 무슨 뜻일까?"]},
+{t:"가족 표현",y:"스페인어로 가족 소개하기: 호칭·관계·문화",s:["abuelo·abuela 발음","중남미식 애칭 mi amor","가족 사진 설명 문장"],c:"가족 단어 20",b:["스페인어 가족 단어 정리","스페인어 소유형용사 mi·tu·su"],h:["엄마를 mami라고 부르는 나라들","처음 본 사람도 mi amor라고 부른다?"]},
+{t:"여행 1 — 공항과 숙소",y:"스페인어 여행회화 1: 공항부터 체크인까지",s:["입국 심사 3문장","짐 찾을 때 쓰는 말","호텔 체크인"],c:"공항 스페인어 카드",b:["공항 스페인어 회화","호텔 체크인 스페인어"],h:["입국 심사에서 이 질문이 나옵니다","Quisiera 하나로 다 해결"]},
+{t:"여행 2 — 식당과 쇼핑",y:"스페인어 여행회화 2: 식당 주문과 쇼핑",s:["주문은 Para mí…","계산서 달라고 하기","가격 묻고 흥정하기"],c:"식당 스페인어 카드",b:["스페인어 식당 주문 표현","스페인어 쇼핑 회화"],h:["La cuenta, por favor 말고 이것도 됩니다","스페인 식당에서 팁은 꼭 줘야 할까?"]},
+{t:"여행 3 — 길 묻기와 교통",y:"스페인어 여행회화 3: 길 묻기와 대중교통",s:["¿Dónde está…?","왼쪽·오른쪽·직진","버스표 사기"],c:"길 묻기 표현 10",b:["스페인어 길 묻기 표현","스페인 대중교통 스페인어"],h:["길 물을 때 첫마디는 Perdón","a la derecha와 derecho 헷갈리면 큰일"]},
+{t:"여름방학 4주 집중 계획",y:"여름방학 4주, 스페인어 한 레벨 올리는 계획",s:["4주 계획 30초","매일 할 3가지","방학 끝 자가진단"],c:"여름방학 4주 플래너",b:["방학 스페인어 집중 공부 계획","중고생 스페인어 방학 공부법"],h:["방학 4주면 A1에서 A2로 갈 수 있을까?","방학 첫 주에 꼭 할 일"]},
+{t:"미래 표현",y:"스페인어 미래형과 ir a + 동사원형 완벽 정리",s:["ir a + 동사원형","미래형 어미 한 번에","내일 계획 말하기"],c:"미래 표현 비교",b:["스페인어 미래형 변화","ir a 동사원형 용법"],h:["스페인어 미래형, 어미만 외우면 끝","Voy a…로 계획 말하기"]},
+{t:"명령형",y:"스페인어 명령형 쉽게: 길 안내·요리·수업에서",s:["tú 명령형 규칙","불규칙 명령 8개","부정 명령은 접속법"],c:"명령형 표",b:["스페인어 명령형 정리","불규칙 명령형 ven·pon·haz"],h:["¡Ven aquí!는 무슨 뜻?","레시피로 배우는 명령형"]},
+{t:"여름 특강 안내",y:"다인에듀 여름 특강: 나에게 맞는 반은?",s:["반별 30초 소개","레벨 진단 방법","원장이 직접 답하는 FAQ"],c:"여름 특강 반별 안내",b:["여름방학 스페인어 특강 안내","스페인어 레벨 진단 방법"],h:["여름에 스페인어를 시작하기 좋은 이유","레벨 진단 3문제 풀어 보세요"]},
+{t:"스페인 여행 표현과 문화",y:"스페인 여행 전 꼭 알아야 할 표현과 문화",s:["시에스타는 아직 있을까?","스페인 저녁은 밤 9시","vale의 뜻"],c:"스페인 여행 생존 표현",b:["스페인 여행 스페인어","스페인 식사 시간 문화"],h:["스페인에서 vale를 하루 100번 듣는 이유","저녁 9시에 식당이 비어 있는 이유"]},
+{t:"중남미 여행 — 멕시코·페루",y:"멕시코·페루 여행 스페인어와 문화",s:["¿Mande?의 뜻","ceviche 주문하기","고산 지대에서 쓰는 표현"],c:"중남미 나라별 인사",b:["멕시코 여행 스페인어","페루 여행 스페인어 표현"],h:["멕시코에서 ¿Mande?라고 하면?","남미 여행 전 외울 문장 5개"]},
+{t:"칠레·아르헨티나 스페인어",y:"칠레·아르헨티나 스페인어는 왜 다르게 들릴까",s:["칠레의 ¿Cachai?","아르헨티나의 vos","yo가 다르게 들리는 이유"],c:"칠레·아르헨티나 표현 10",b:["칠레 스페인어 특징","아르헨티나 voseo 정리"],h:["칠레 현장에서 제일 많이 들은 말","아르헨티나에선 yo가 다르게 들린다?"]},
+{t:"카리브 스페인어 — 도미니카공화국",y:"카리브 스페인어: 도미니카공화국에서 4년",s:["s가 약해지는 발음","¿Qué lo que? 인사","메렝게와 바차따"],c:"카리브 스페인어 특징",b:["도미니카공화국 스페인어 특징","카리브 지역 스페인어 발음"],h:["도미니카에서 s 소리가 약해지는 이유","음악으로 배우는 카리브 스페인어"]},
+{t:"접속법 입문",y:"스페인어 접속법, 이것만 알면 무섭지 않다",s:["접속법은 '마음속 세계'","Ojalá + 접속법","Quiero que…"],c:"접속법을 부르는 표현",b:["스페인어 접속법 현재 변화","접속법 쓰는 경우 정리"],h:["Ojalá는 아랍어에서 왔다","Quiero que vengas, 왜 vengas일까?"]},
+{t:"por와 para",y:"por vs para 완전 정리: 예문 20개로 끝",s:["por는 원인·경로","para는 목적·목적지","gracias por의 이유"],c:"por·para 한 장 요약",b:["por para 차이","por para 예문 모음"],h:["Gracias para가 아닌 이유","por·para 퀴즈 3문제"]},
+{t:"듣기 실력 키우기",y:"스페인어 듣기 늘리는 법: 드라마·팟캐스트 활용 순서",s:["자막 3단계 방법","0.75배속부터","섀도잉 1분"],c:"레벨별 듣기 자료 고르는 법",b:["스페인어 듣기 공부법","스페인어 섀도잉 방법"],h:["드라마로 스페인어 늘리는 순서","들리는데 못 알아듣는 이유"]},
+{t:"하반기 DELE 준비 시작",y:"하반기 DELE 12주 합격 계획",s:["12주 계획 30초","접수 전에 확인할 것","모의고사 활용법"],c:"12주 DELE 플래너",b:["DELE 독학 12주 계획","DELE 모의고사 활용법"],h:["DELE 12주면 충분할까?","DELE 접수 전 꼭 확인할 3가지"]},
+{t:"2학기 학교 스페인어",y:"2학기 스페인어 성적, 첫 3주가 결정한다",s:["2학기 첫 주 할 일","단어장 만드는 법","수행평가 대비"],c:"2학기 계획표",b:["2학기 스페인어 공부 계획","스페인어 단어 외우는 법"],h:["2학기 스페인어, 첫 주가 중요한 이유","단어 외우기 3번 법칙"]},
+{t:"해외 현장 스페인어",y:"해외 건설·제조 현장 스페인어: 첫날 쓰는 문장 10",s:["안전 지시 3문장","회의를 시작하는 표현","현지 직원과 인사하는 예절"],c:"현장 안전 스페인어",b:["건설 현장 스페인어 표현","해외 현장 스페인어 기초"],h:["적도기니·칠레 현장에서 제일 먼저 배운 말","¡Cuidado! 한마디의 무게"]},
+{t:"비즈니스 이메일",y:"스페인어 비즈니스 이메일: 시작·요청·마무리 공식",s:["Estimado/a 사용법","요청은 Le agradecería…","맺음말 Saludos cordiales"],c:"비즈니스 이메일 템플릿",b:["스페인어 비즈니스 이메일 예문","스페인어 이메일 맺음말"],h:["스페인어 이메일 첫 줄에서 하는 실수","usted를 써야 할 때"]},
+{t:"스페인어로 한국 문화 소개",y:"스페인어로 한국 문화 소개하기: 추석·한식·K-팝",s:["추석을 스페인어로","김치 설명하기","한국 나이 설명하기"],c:"한국 문화 소개 표현",b:["스페인어로 한국 소개하기","스페인어로 한식 설명하기"],h:["외국인 친구에게 추석 설명해 보기","김치를 스페인어로 소개하면?"]},
+{t:"회의·전화 스페인어",y:"스페인어 회의·전화 표현: 끼어들기부터 정리까지",s:["전화 받는 말 ¿Aló?·¿Diga?·¿Bueno?","회의에서 의견 말하기","다시 확인하기"],c:"회의 표현 15",b:["스페인어 전화 표현","스페인어 회의 표현"],h:["나라마다 전화 받는 말이 다르다","En mi opinión 대신 쓸 말"]},
+{t:"스페인어를 쓰는 나라들",y:"스페인어를 공용어로 쓰는 20여 개 나라 한눈에 보기",s:["스페인어 공용어 나라는 몇 개?","아프리카의 스페인어 나라 적도기니","원어민이 가장 많은 나라는 멕시코"],c:"스페인어권 지도",b:["스페인어 사용 국가 목록","적도기니와 스페인어"],h:["아프리카에도 스페인어 나라가 있다","스페인어 원어민이 가장 많은 나라는?"]},
+{t:"DELE 4주 전 점검",y:"DELE 시험 4주 전 점검 리스트",s:["마지막 4주 우선순위","실수 노트 만드는 법","시험 당일 준비물"],c:"D-28 체크리스트",b:["DELE 시험 직전 공부법","DELE 시험 당일 준비물"],h:["DELE 4주 전, 이것만 하세요","시험 전날 하면 안 되는 것"]},
+{t:"조건문 — Si 문장",y:"스페인어 조건문: Si 문장 3가지 패턴",s:["Si + 현재","Si + 접속법 과거","가능법으로 바람 말하기"],c:"Si 조건문 표",b:["스페인어 조건문 정리","스페인어 가능법 변화"],h:["복권에 당첨되면? 스페인어로 말해 보기","Si yo fuera…는 언제 쓸까?"]},
+{t:"멕시코 망자의 날",y:"멕시코 망자의 날(Día de Muertos) 이야기와 표현",s:["망자의 날은 핼러윈이 아니다","ofrenda의 의미","calavera라는 단어"],c:"망자의 날 단어 10",b:["Día de Muertos 유래","멕시코 망자의 날 스페인어"],h:["해골 분장 축제의 진짜 의미","핼러윈과 망자의 날의 차이"]},
+{t:"관용표현",y:"스페인어 관용표현 15: 원어민처럼 말하기",s:["estar en las nubes","costar un ojo de la cara","ser pan comido"],c:"관용표현 카드",b:["스페인어 관용표현 모음","스페인어 속담 정리"],h:["값이 '눈 하나'라고?","Es pan comido는 무슨 뜻?"]},
+{t:"DELE 말하기 최종 점검",y:"DELE 말하기 마지막 점검: 자주 나오는 주제 5",s:["주제 1 가족","주제 2 여행","주제 3 일과 공부"],c:"말하기 주제별 핵심 문장",b:["DELE 말하기 단골 주제","DELE 말하기 답변 예시"],h:["시험장 들어가기 전 외울 문장","긴장했을 때 시간을 버는 말"]},
+{t:"1년이면 어디까지 갈까",y:"스페인어 1년, 어디까지 갈 수 있을까: 레벨별 현실 로드맵",s:["3개월 차에 할 수 있는 것","6개월 차에 할 수 있는 것","1년 차 점검법"],c:"레벨별 1년 로드맵",b:["스페인어 레벨 올리는 데 걸리는 기간","스페인어 1년 공부 계획"],h:["스페인어 1년 하면 어디까지?","레벨이 안 오를 때 점검할 3가지"]},
+{t:"쇼핑·온라인 주문 표현",y:"스페인어 쇼핑·온라인 주문 표현",s:["descuento와 rebajas","반품 요청하기","배송 문의하기"],c:"쇼핑 단어 15",b:["스페인어 쇼핑 단어","스페인어 반품 요청 표현"],h:["rebajas 시즌은 언제일까?","온라인 반품, 스페인어로 한 줄"]},
+{t:"겨울 과정 예고",y:"새해 전에 스페인어를 시작하면 좋은 이유 (겨울 과정 안내)",s:["겨울 과정 30초 소개","레벨 진단 방법","자주 받는 질문"],c:"겨울 과정 안내",b:["겨울방학 스페인어 과정","스페인어 시작하기 좋은 시기"],h:["새해 전 4주, 미리 시작하는 사람들","레벨 진단 3문제"]},
+{t:"스페인어권의 크리스마스",y:"스페인어권 크리스마스: Nochebuena와 Reyes Magos",s:["Nochebuena는 24일 밤","선물은 1월 6일에?","villancico의 뜻"],c:"크리스마스 단어 12",b:["스페인 크리스마스 문화","Reyes Magos 동방박사의 날"],h:["스페인 아이들이 1월 6일에 선물을 받는 이유","¡Feliz Navidad! 다음에 붙일 말"]},
+{t:"스페인어로 한 해 돌아보기",y:"스페인어로 한 해 돌아보기: 과거형 총복습",s:["Este año aprendí…","가장 좋았던 순간 말하기","내년 목표 말하기"],c:"연말 회고 문장 10",b:["스페인어 과거형 총정리","스페인어로 새해 목표 쓰기"],h:["올해 배운 것을 스페인어 한 문장으로","propósitos de Año Nuevo 써 보기"]},
+{t:"1년 결산 Q&A",y:"구독자 질문 1년 결산 Q&A",s:["가장 많이 받은 질문","원장이 추천하는 공부법","내년 채널 계획"],c:"올해 인기 콘텐츠 TOP 5",b:["올해 가장 많이 읽힌 글 모음","스페인어 독학 자주 묻는 질문"],h:["1년 동안 가장 많이 받은 질문","내년에 이 채널에서 할 것"]},
+{t:"2028 새해 리부트",y:"2028 스페인어 0→A1 90일 로드맵 (업데이트판)",s:["첫 주에 할 일","첫 달 목표","90일 점검"],c:"2028 시작 체크리스트",b:["2028 스페인어 독학 계획","스페인어 입문 순서"],h:["새해 스페인어, 3주 포기를 막는 법","1월 1일에 할 단 한 가지"]}
+];
+const WK0 = "2026-12-21";
+const WEEKS = WT.map((w,i)=>{const d=pd(WK0);d.setDate(d.getDate()+i*7);const th=new Date(d);th.setDate(th.getDate()+3);return Object.assign({i,a:ymd(d),m:`${th.getFullYear()}-${String(th.getMonth()+1).padStart(2,"0")}`},w)});
+const MONTHS = {
+"2026-12":["킥오프 — 새해 스페인어 결심","채널 5개 정비, 첫 롱폼·숏폼 발행, 1월 1+1 예고","1월 1+1 프로모션 · HVCO 1호 「0→A1 90일 로드맵」","12/25 Navidad · 12/31 Nochevieja","옵트인 페이지 오픈과 첫 구독자"],
+"2027-01":["0→A1 새해 시작","입문자 콘텐츠로 구독자 기반 만들기","1월 1+1 · 1월 직강 개강 · HVCO 1호","1/6 Reyes Magos","옵트인 수 · 상담 신청"],
+"2027-02":["습관 만들기 + 국제학교 학부모","학부모 세그먼트 확보, 신학기 오퍼 예고","HVCO 2호 「IGCSE 스페인어 성적 올리는 7가지」","설 연휴 · 2/14","학부모 구독자 · 상담 전환율"],
+"2027-03":["신학기 — 학교·대학·FLEX","신학기 수요를 상담으로 연결","신학기 대부 오퍼 2호","개학 · 중간고사 준비","신학기 결제 수"],
+"2027-04":["상반기 DELE 대비","DELE 준비생 리드 확보","DELE 매직 랜턴 시퀀스 · DELE 대비반","4/23 세계 책의 날(Sant Jordi) · 상반기 DELE 시험(세르반테스 공지 확인)","DELE 시퀀스 구독자"],
+"2027-05":["중남미 문화와 여행","콜드 트래픽 확장(문화·여행은 공유가 잘 됨)","여행 스페인어 카드 HVCO","5/5 Cinco de Mayo · 가정의 달","팔로워 증가 · 저장·공유 수"],
+"2027-06":["여름 특강 사전 예약","방학 수요를 사전 예약으로","여름 특강 대부 오퍼","기말고사 · 방학 시작","사전 예약 수"],
+"2027-07":["여행 스페인어 — 스페인·중남미","특강 진행과 여행 콘텐츠 병행","여름 특강 · 여행 스페인어 카드","7/20 콜롬비아·7/28 페루 독립기념일","특강 매출 · 롱폼 시청 시간"],
+"2027-08":["접속법·핵심 문법 + 하반기 DELE","중급 학습자 확보, DELE 12주 플랜","DELE 12주 플래너 HVCO","2학기 개학","중급 세그먼트 구독자"],
+"2027-09":["커리어·비즈니스 스페인어","B2B 담당자 리드와 성인 학습자","B2B HVCO 3호 「현장 생존 스페인어」 · 기업 제안","9/15~10/15 Hispanic Heritage Month · 9/16 멕시코 독립기념일 · 추석","B2B 문의 수"],
+"2027-10":["히스패닉 문화 + DELE 직전","문화 콘텐츠로 도달, DELE 직전반 판매","DELE 직전반","10/12 Día de la Hispanidad · 10/31~11/2 Día de Muertos","DELE 직전반 결제"],
+"2027-11":["관용표현·1년 로드맵 + DELE 응원","연말 오퍼 예고, 재참여","연말 오퍼 예고 · 추천 프로그램","11/1~2 Día de Muertos · 하반기 DELE 시험(세르반테스 공지 확인)","재참여 구독자 · 추천 유입"],
+"2027-12":["연말 결산 · 2028 리부트","겨울 프로모션과 2028 연간 오퍼","겨울 프로모션 · 2028 연간 멤버십","12/24 Nochebuena · 12/28 Día de los Santos Inocentes · 12/31 Nochevieja","겨울 결제 수 · 연간 회고"]
+};
+const FMT = {
+  long:["롱폼","7~10분 · 훅 15초 → 고객의 고민 → 해결 3단계 → 무료 로드맵 안내 → 다음 영상 예고 · 설명란 첫 줄과 고정 댓글에 옵트인 링크(?src=yt)"],
+  shorts:["쇼츠","30~45초 · 9:16 · 첫 2초에 자막으로 질문 · 롱폼에서 잘라 쓰기 · 고정 댓글로 롱폼 연결"],
+  reels:["릴스","30~45초 · 9:16 · 첫 2초 자막 질문 · 캡션 끝 '무료 로드맵은 프로필 링크에서'(?src=ig)"],
+  carousel:["캐러셀","7~10장 · 1장 제목이 약속 · 장마다 한 가지만 · 마지막 장에 저장 유도와 프로필 링크"],
+  story:["스토리","퀴즈·투표 스티커로 반응 받기 · 링크 스티커로 옵트인(?src=ig)"],
+  tt:["틱톡","15~45초 · 질문으로 시작해 답은 끝에 · 원장 얼굴 + 큰 자막 · 프로필 링크(?src=tt)"],
+  ttReply:["댓글 답글","질문 댓글에 영상으로 답하기 · 질문자 닉네임 언급"],
+  blog:["블로그 롱폼","2,000자 이상 · 제목 앞쪽에 검색 키워드 · 소제목 4~5개 · 중간과 끝에 무료 PDF 배너(?src=blog)"],
+  blog2:["블로그 영상 요약","이번 주 롱폼 영상 삽입 + 핵심 요약 · 영상 시청과 무료 PDF로 연결"],
+  comm:["커뮤니티","퀴즈·투표 게시물 · 다음 영상 주제 묻기"],
+  prep:["제작","다음 콘텐츠 준비"]
+};
+/* 요일(월~일)별 [시각, 형식, 제목 틀] — null이면 발행 없음(준비 메모) */
+const DAY = {
+  yt:[["","prep","롱폼 대본 쓰기 — {y}"],["12:00","shorts","{s1}"],["19:00","long","{y}"],["12:00","shorts","{s2}"],["12:00","comm","이번 주 퀴즈 — {t}"],["12:00","shorts","{s3}"],null],
+  ig:[["20:00","story","오늘의 퀴즈 — {t}"],["20:00","reels","{s1}"],["19:30","story","새 영상 알림 + 링크 스티커 — {y}"],["20:00","carousel","{c}"],["20:00","reels","{s2}"],["20:00","reels","{s3}"],["20:00","story","질문 받기 — 다음 주 주제 후보"]],
+  tt:[["21:00","tt","{h1}"],["21:00","tt","{s1}"],["21:00","tt","{h2}"],["21:00","tt","{s2}"],["21:00","ttReply","이번 주 질문 댓글에 영상으로 답하기"],["21:00","tt","{s3}"],null],
+  blog:[["08:00","blog","{b1}"],null,null,["08:00","blog2","{b2}"],null,null,null]
+};
+const PCH = ["yt","ig","tt","blog"];
+const DN = ["월","화","수","목","금","토","일"];
+const fill = (s,w)=>s.replace(/\{(\w+)\}/g,(m,k)=>({t:w.t,y:w.y,c:w.c,s1:w.s[0],s2:w.s[1],s3:w.s[2],b1:w.b[0],b2:w.b[1],h1:w.h[0],h2:w.h[1]})[k]??m);
+const weekOf = d=>{const i=Math.floor((monday(d)-pd(WK0))/(7*864e5));return WEEKS[Math.max(0,Math.min(WEEKS.length-1,i))]};
+const pKey = (w,ch,di)=>`p|${w.a}|${ch}|${di}`;
+const itemOf = (w,ch,di)=>{const x=DAY[ch][di];return x?{tm:x[0],f:x[1],ti:fill(x[2],w)}:null};
+
+let pWk=null, pDay=null;
+function rPlan(){
+  S.pm = S.pm||"day";
+  document.querySelectorAll("#pm button").forEach(b=>b.classList.toggle("on",b.dataset.pm===S.pm));
+  ({day:rPDay,week:rPWeek,month:rPMonth})[S.pm]();
+}
+function chkP(k,lbl){const on=!!(S.pc&&S.pc[k]);return `<button class="ck${on?" on":""}" data-pc="${esc(k)}" aria-pressed="${on}" aria-label="${esc(lbl)} 완료 표시"></button>`}
+function rPDay(){
+  const d = pDay?pd(pDay):today(); const w=weekOf(d); const di=(d.getDay()+6)%7;
+  const outRange = d<pd(WK0)||d>pd("2028-01-02");
+  $("pbody").innerHTML = `<div class="wkhead"><div><div class="lb">${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${DN[di]}요일 · ${esc(MONTHS[w.m]?.[0]||"")}</div><h3>이번 주 주제 — ${esc(w.t)}</h3><p>${outRange?"기획 범위(2026.12.21~2027.12.31) 밖의 날짜라 가장 가까운 주의 기획을 보여 줍니다.":"한 주 동안 이 주제 하나로 네 채널을 운영합니다."}</p></div>
+    <div class="nav"><button data-pd="-1">← 전날</button><button data-pd="0">오늘</button><button data-pd="1">다음날 →</button><input type="date" id="pDate" value="${ymd(d)}" aria-label="날짜 선택" style="width:auto;background:#ffffff1a;border-color:#ffffff40;color:inherit"></div></div>
+    <div class="grid g2">${PCH.map(ch=>{const it=itemOf(w,ch,di);const c=CH[ch];
+      if(!it) return `<div class="dcard" style="--c:${c.c}"><div class="fm">${esc(c.n)}</div><h4 class="muted" style="margin-top:4px">오늘은 발행 없음</h4><div class="spec">${ch==="blog"?"월·목에 발행합니다. 오늘은 키워드 검색 순위와 댓글을 확인하세요.":"쉬는 날입니다. 이번 주 성과(조회·저장·프로필 방문)를 확인하세요."}</div></div>`;
+      const k=pKey(w,ch,di);const f=FMT[it.f];
+      return `<div class="dcard" style="--c:${c.c}"><div class="top2">${chkP(k,it.ti)}<div><div class="fm">${esc(c.n)} · ${esc(f[0])}${it.tm?` · ${it.tm}`:""}</div><h4>${esc(it.ti)}</h4></div></div><div class="spec">${esc(f[1])}</div></div>`}).join("")}</div>
+    <div class="panel" style="margin-top:14px"><h3 style="font-size:17px">이번 주 촬영·제작 묶음</h3><p class="muted sm" style="margin:4px 0 0">한 번에 몰아서 만들면 시간이 반으로 줍니다 — 월요일 대본, 화요일 촬영, 수요일 컷편집 순서를 권합니다.</p>
+    <div class="shoot"><div><b>롱폼 1편 (7~10분)</b>${esc(w.y)}</div><div><b>숏폼 3편 (쇼츠·릴스·틱톡 공통)</b>${w.s.map(esc).join(" / ")}</div><div><b>틱톡 전용 훅 2편</b>${w.h.map(esc).join(" / ")}</div><div><b>캐러셀 1편</b>${esc(w.c)}</div><div><b>블로그 2편</b>${w.b.map(esc).join(" / ")}</div></div></div>`;
+}
+function rPWeek(){
+  if(pWk==null) pWk = weekOf(today()).i;
+  const w=WEEKS[pWk]; const e=pd(w.a); e.setDate(e.getDate()+6);
+  let tot=0,dn=0; PCH.forEach(ch=>DAY[ch].forEach((x,di)=>{if(x&&x[1]!=="prep"){tot++;if(S.pc?.[pKey(w,ch,di)])dn++}}));
+  $("pbody").innerHTML = `<div class="wkhead"><div><div class="lb">${pWk+1}주차 · ${fmtD(w.a)}~${e.getMonth()+1}.${e.getDate()} · ${esc(MONTHS[w.m]?.[0]||"")}</div><h3>${esc(w.t)}</h3><p>발행 ${dn}/${tot} 완료 · 이번 달 연결 오퍼: ${esc(MONTHS[w.m]?.[2]||"")}</p></div>
+    <div class="nav"><button data-pw2="-1">← 지난주</button><button data-pw2="0">이번 주</button><button data-pw2="1">다음 주 →</button><button data-pcopy>이번 주 기획 복사</button></div></div>
+    <div class="pch">${PCH.map(ch=>{const c=CH[ch];const n=DAY[ch].filter(x=>x&&x[1]!=="prep").length;return `<div class="pcc" style="--c:${c.c}"><h4>${esc(c.n)}<span>주 ${n}회</span></h4>${DAY[ch].map((x,di)=>{if(!x)return `<div class="pit off"><span class="dl">${DN[di]}</span><span>—</span></div>`;const it=itemOf(w,ch,di);const k=pKey(w,ch,di);const on=!!S.pc?.[k];return `<div class="pit${on?" done":""}">${chkP(k,it.ti)}<span class="dl">${DN[di]}</span><div><b>${esc(it.ti)}</b><small>${esc(FMT[it.f][0])}${it.tm?` · ${it.tm}`:""}</small></div></div>`}).join("")}</div>`}).join("")}</div>`;
+}
+function rPMonth(){
+  const cm = weekOf(today()).m;
+  $("pbody").innerHTML = `<div class="months">${Object.entries(MONTHS).map(([m,v])=>{const ws=WEEKS.filter(w=>w.m===m);const [y,mo]=m.split("-");
+    return `<div class="mon${m===cm?" cur":""}"><div class="mm">${y}년 ${+mo}월</div><h3>${esc(v[0])}</h3><dl><dt>목표</dt><dd>${esc(v[1])}</dd><dt>연결 오퍼</dt><dd>${esc(v[2])}</dd><dt>기념일</dt><dd>${esc(v[3])}</dd><dt>집중 지표</dt><dd>${esc(v[4])}</dd></dl>
+    <ul class="wl">${ws.map(w=>`<li><button data-pw="${w.i}"><span>${fmtD(w.a)}</span>${esc(w.t)}</button></li>`).join("")}</ul></div>`}).join("")}</div>
+    <div class="panel" style="margin-top:14px"><h3 style="font-size:17px">한 달 운영 리듬</h3><div class="shoot">
+    <div><b>1주차</b>이번 달 오퍼 공개 — 뉴스레터·감사 페이지 먼저, 숏폼으로 예고</div>
+    <div><b>2주차</b>무료 자료(HVCO) 집중 홍보 — 롱폼 CTA와 블로그 배너</div>
+    <div><b>3주차</b>후기·사례·원장 이야기 — 신뢰 쌓기</div>
+    <div><b>4주차</b>마감 안내(실제 정원·마감일) + 다음 달 주제 예고, KPI 회고</div></div></div>`;
+}
+function rTodayContent(){
+  const el=$("todayContent"); if(!el) return;
+  const d=today(); const w=weekOf(d); const di=(d.getDay()+6)%7;
+  el.innerHTML = `<p class="muted sm" style="margin:2px 0 8px">이번 주 주제 — ${esc(w.t)}</p><ul class="tl">${PCH.map(ch=>{const it=itemOf(w,ch,di);const c=CH[ch];if(!it)return `<li class="muted"><span class="chip ch" style="--c:${c.c}">${esc(c.n)}</span> 오늘은 발행 없음</li>`;const k=pKey(w,ch,di);const on=!!S.pc?.[k];return `<li class="${on?"done":""}">${chkP(k,it.ti)}<div class="tt"><b>${esc(it.ti)}</b><div class="meta"><span class="chip ch" style="--c:${c.c}">${esc(c.n)}</span><span class="chip ph">${esc(FMT[it.f][0])}${it.tm?` · ${it.tm}`:""}</span></div></div></li>`}).join("")}</ul>`;
+}
+function weekText(w){
+  return [`[${fmtD(w.a)} 주] ${w.t}`,...PCH.map(ch=>`\n■ ${CH[ch].n}\n`+DAY[ch].map((x,di)=>{if(!x)return null;const it=itemOf(w,ch,di);return `${DN[di]} ${it.tm||""} ${FMT[it.f][0]} — ${it.ti}`}).filter(Boolean).join("\n"))].join("\n");
+}
+
 /* ---------- 라우터 ---------- */
-const VIEWS = {today:rToday,board:rBoard,funnel:rFunnel,channels:rChannels,routine:rRoutine,tools:rTools,kpi:rKpi};
+const VIEWS = {today:rToday,plan:rPlan,board:rBoard,funnel:rFunnel,channels:rChannels,routine:rRoutine,tools:rTools,kpi:rKpi};
 function route(){
   const h=(location.hash||"").replace("#","");const v2=VIEWS[h]?h:"today";
   document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v2));
@@ -790,6 +996,12 @@ async function copyText(s,btn){ try{ await navigator.clipboard.writeText(s); if(
 document.addEventListener("click",e=>{
   const g=s=>e.target.closest(s);
   let b;
+  if(b=g("[data-pm]")){S.pm=b.dataset.pm;save();rPlan();return}
+  if(b=g("[data-pc]")){const k=b.dataset.pc;S.pc=S.pc||{};S.pc[k]=!S.pc[k];if(!S.pc[k])delete S.pc[k];save();refresh();return}
+  if(b=g("[data-pd]")){const n=+b.dataset.pd;if(!n)pDay=null;else{const d=pDay?pd(pDay):today();d.setDate(d.getDate()+n);pDay=ymd(d)}rPDay();return}
+  if(b=g("[data-pw]")){pWk=+b.dataset.pw;S.pm="week";save();rPlan();scrollTo({top:0});return}
+  if(b=g("[data-pw2]")){const n=+b.dataset.pw2;pWk=n?Math.max(0,Math.min(WEEKS.length-1,(pWk??weekOf(today()).i)+n)):weekOf(today()).i;rPWeek();return}
+  if(b=g("[data-pcopy]")){copyText(weekText(WEEKS[pWk??weekOf(today()).i]),b);return}
   if(b=g("[data-ck]")){const id=b.dataset.ck;S.done[id]=!S.done[id];if(!S.done[id])delete S.done[id];save();refresh();if($("drawer").classList.contains("on")&&$("dbody").querySelector("[data-memo]")?.dataset.memo===id)openT(id);return}
   if(b=g("[data-open]")){openT(b.dataset.open);return}
   if(b=g("[data-sub]")){const [id,i]=b.dataset.sub.split("|");const a=S.sub[id]||[];a[+i]=!a[+i];S.sub[id]=a;const t=tById(id);if(t&&t.st&&t.st.every((_,j)=>a[j]))S.done[id]=true;save();openT(id);refresh();return}
@@ -831,6 +1043,7 @@ document.addEventListener("input",e=>{
 document.addEventListener("change",e=>{
   if(e.target.id==="ffSel"){S.ff=e.target.value;save();rBoard()}
   if(e.target.id==="kDate"){rKpi()}
+  if(e.target.id==="pDate"&&e.target.value){pDay=e.target.value;rPDay()}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
 addEventListener("hashchange",route);
