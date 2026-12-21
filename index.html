@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAINEDU 실행 보드</title>
+<meta name="claude:search" content="Vender como loco의 8단계 판매 시스템을 어학원 실무 To-do로 바꾼 실행 보드입니다. 단기·중기·장기 기간별 업무를 체크하고, 유튜브·인스타그램·틱톡·뉴스레터·블로그 채널을 하나의 퍼널로 연결해 실행합니다. 주간 콘텐츠 루틴, 드림 바이어·오퍼 캔버스, 단위 경제학 계산기, 주간 KPI 기록이 들어 있는 칸반형 프로젝트 플래너입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#f1ede7);--mute:light-dark(#6b645c,#a59d93);--line:light-dark(#d6d1c9,#3a3531);--acc:#e2531b;--acc2:light-dark(#fbe3d6,#4a2414);--ok:light-dark(#1f7a3f,#5fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.muted{color:var(--mute)}.sm{font-size:14px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#141210;color:#f1ede7}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;padding-top:22px;padding-bottom:16px}
+.top h1{font-size:clamp(28px,4.4vw,46px);font-weight:800}
+.top h1 span{color:var(--acc)}
+.top p{margin:6px 0 0;color:#bdb5aa;max-width:62ch;font-size:15px}
+.top .src{margin-left:auto;font-size:14px;color:#f1ede7;border:1px solid #4a443e;border-radius:999px;padding:9px 16px;text-decoration:none;white-space:nowrap}
+.top .src:hover{border-color:var(--acc)}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.tabs a{flex:none;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--mute);min-height:44px;display:flex;align-items:center}
+nav.tabs a.on{background:var(--ink);color:var(--bg)}
+nav.tabs a:hover:not(.on){color:var(--ink)}
+</style>
+<header class="top"><div class="wrap">
+  <div>
+    <h1>DAINEDU 판매 시스템 <span>실행 보드</span></h1>
+    <p>『Vender como loco』 8단계 판매 시스템을 다인에듀의 실무 업무로 바꿨습니다. 기간별로 체크하고, 다섯 채널을 하나의 퍼널로 연결해 실행하세요.</p>
+  </div>
+  <a class="src" href="https://yalli2.github.io/vender-como-loco-hr/">기준 교육 사이트 열기 ↗</a>
+</div></header>
+<nav class="tabs"><div class="wrap" id="tabs">
+  <a href="#today" data-v="today">오늘</a>
+  <a href="#board" data-v="board">기간별 To-do</a>
+  <a href="#funnel" data-v="funnel">8단계 퍼널</a>
+  <a href="#channels" data-v="channels">채널 허브</a>
+  <a href="#routine" data-v="routine">주간 루틴</a>
+  <a href="#tools" data-v="tools">실행 도구</a>
+  <a href="#kpi" data-v="kpi">KPI</a>
+</div></nav>
+
+<style>
+main{padding:22px 0 60px}
+section.view{display:none}section.view.on{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.h2row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin:6px 0 14px}
+.h2row h2{font-size:clamp(24px,3vw,34px)}
+.btn{border:0;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;font-weight:600;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid var(--line);white-space:nowrap;line-height:1.6}
+.chip.ch{color:#fff;border:0;background:var(--c)}
+.chip.k4{background:var(--acc);color:#fff;border:0}
+.chip.ph{background:transparent}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--acc));border-radius:99px;transition:width .4s}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+textarea{min-height:84px;resize:vertical}
+label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+</style>
+<main class="wrap">
+
+<!-- ================= 오늘 ================= -->
+<style>
+.hero{display:grid;gap:16px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.now h2{font-size:clamp(26px,3.4vw,40px)}
+.now .when{font-size:14px;font-weight:700;color:var(--acc);margin-bottom:6px}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1}
+.prow{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.prow b{text-align:right;font-variant-numeric:tabular-nums}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.ck{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--ink);background:transparent;display:grid;place-items:center;padding:0;margin-top:1px}
+.ck.on{background:var(--ink);color:var(--bg)}
+.ck.on::after{content:"";width:10px;height:6px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg) translate(1px,-1px)}
+.tt{flex:1}.tt button{all:unset;cursor:pointer;font-weight:600}.tt button:hover{color:var(--acc)}
+.tt .meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.done .tt button{text-decoration:line-through;color:var(--mute)}
+.daybox{border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin:6px 0}
+</style>
+<section class="view" id="v-today">
+  <div class="hero">
+    <div class="panel now">
+      <div class="when" id="nowWhen"></div>
+      <h2 id="nowTitle"></h2>
+      <p class="muted" id="nowSub" style="margin:8px 0 14px"></p>
+      <ul class="tl" id="nowList"></ul>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn" href="#board">전체 To-do 보기</a><a class="btn ghost" href="#routine">이번 주 루틴</a></div>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <div class="muted sm">전체 진행률</div>
+        <div class="big" id="allPct">0%</div>
+        <div id="perProg" style="margin-top:12px"></div>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:18px">오늘의 루틴</h3>
+        <div id="todayRoutine"></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="panel"><h3 style="font-size:18px;margin-bottom:6px">채널별 준비도</h3><div id="chProg"></div></div>
+    <div class="panel"><h3 style="font-size:18px;margin-bottom:6px">원장님이 직접 할 4% 업무 (미완료)</h3><ul class="tl" id="fourList"></ul></div>
+  </div>
+</section>
+
+<!-- ================= 기간별 To-do ================= -->
+<style>
+.ptabs{display:flex;gap:6px;flex-wrap:wrap}
+.ptabs button{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px;text-align:left}
+.ptabs button small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.ptabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ptabs button.on small{color:inherit;opacity:.75}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0}
+.filters .fb{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;min-height:38px}
+.filters .fb.on{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.filters select{width:auto;min-height:38px;padding:6px 10px;font-size:15px}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:start}
+.col{background:color-mix(in srgb,var(--panel) 55%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px}
+.col h3{font-size:17px}
+.col .rng{font-size:13px;color:var(--mute);margin:2px 0 8px}
+.col.cur{border:2px solid var(--acc)}
+.col.cur h3::after{content:" · 지금";color:var(--acc);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:8px;display:flex;gap:10px}
+.card.done{opacity:.6}
+.card .tt button{font-size:15.5px;line-height:1.35}
+.add{width:100%;margin-top:8px;border:1px dashed var(--line);background:transparent;border-radius:12px;padding:10px;color:var(--mute);font-weight:600;min-height:44px}
+.add:hover{color:var(--acc);border-color:var(--acc)}
+</style>
+<section class="view" id="v-board">
+  <div class="h2row"><h2>기간별 실무 To-do</h2><span class="muted" id="boardCount"></span></div>
+  <div class="ptabs" id="ptabs"></div>
+  <div class="filters" id="filters"></div>
+  <div class="cols" id="cols"></div>
+  <p class="note">카드 제목을 누르면 단계별 실행 방법·산출물·측정 지표·바로가기 링크가 열립니다. 체크한 내용은 이 브라우저에 저장됩니다 (다른 기기로 옮길 때는 KPI 탭의 백업 사용).</p>
+</section>
+
+<!-- ================= 8단계 퍼널 ================= -->
+<style>
+.fz-list{display:grid;gap:10px}
+.fz{display:grid;grid-template-columns:4.2em minmax(0,1fr) 9em;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fz .n{font-size:30px;font-weight:800;color:var(--acc);line-height:1}
+.fz .n small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-top:4px}
+.fz h3{font-size:19px}
+.fz p{margin:4px 0 0;font-size:15px}
+.fz .ap{color:var(--mute);font-size:14px;margin-top:4px}
+.fz .r{text-align:right;font-size:14px}
+.fz .r a{display:inline-block;margin-top:6px;font-weight:600;color:var(--acc)}
+@media(max-width:640px){.fz{grid-template-columns:3em minmax(0,1fr)}.fz .r{grid-column:1/-1;text-align:left}}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:10px}
+.flow div{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative}
+.flow div b{display:block;font-size:15px}
+.flow div span{font-size:13.5px;color:var(--mute)}
+.temp{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:10px}
+.temp div{border-radius:12px;padding:14px;color:#fff}
+.temp b{font-size:17px;display:block}
+.temp p{margin:6px 0 0;font-size:14.5px}
+</style>
+<section class="view" id="v-funnel">
+  <div class="h2row"><h2>8단계 판매 시스템 × 다인에듀</h2><span class="muted">교재 원칙 → 다인에듀 적용 → 연결된 To-do</span></div>
+  <div class="panel" style="margin-bottom:16px">
+    <h3 style="font-size:18px">고객이 지나가는 길</h3>
+    <div class="flow" id="flow"></div>
+    <h3 style="font-size:18px;margin-top:20px">트래픽 온도별 채널 배치</h3>
+    <div class="temp" id="temp"></div>
+  </div>
+  <div class="fz-list" id="fzList"></div>
+</section>
+
+<!-- ================= 채널 허브 ================= -->
+<style>
+.chs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.chc{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.chc .hd{background:var(--c);color:#fff;padding:16px 18px}
+.chc .hd h3{font-size:22px}
+.chc .hd p{margin:4px 0 0;font-size:14px;opacity:.92}
+.chc .bd{padding:14px 18px 18px;flex:1}
+.chc dl{margin:0;display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px 12px;font-size:14.5px}
+.chc dt{font-weight:700;color:var(--mute)}
+.chc dd{margin:0}
+.chc ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.links a{font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.links a:hover{border-color:var(--acc);color:var(--acc)}
+.chc .pg{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px}
+.chc .pg .bar{flex:1}
+</style>
+<section class="view" id="v-channels">
+  <div class="h2row"><h2>채널 허브</h2><span class="muted">각 채널의 역할과 연결 방법 — 모든 채널은 하나의 옵트인 페이지로 모입니다</span></div>
+  <div class="chs" id="chs"></div>
+</section>
+
+<!-- ================= 주간 루틴 ================= -->
+<style>
+.week{display:grid;gap:10px;grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:980px){.week{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.day.td{border:2px solid var(--acc)}
+.day h3{font-size:16px;display:flex;justify-content:space-between}
+.day h3 span{font-weight:500;color:var(--mute);font-size:13px}
+.blk{display:flex;gap:9px;align-items:flex-start;margin-top:10px;font-size:14.5px;line-height:1.4}
+.blk .ck{width:24px;height:24px}
+.blk em{font-style:normal;display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.osmu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:center}
+@media(max-width:760px){.osmu{grid-template-columns:minmax(0,1fr)}}
+.osmu .src1{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px}
+.osmu .src1 b{font-size:22px;display:block;line-height:1.2}
+.outs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.outs div{border-left:4px solid var(--c);background:var(--panel);border-radius:8px;padding:9px 12px;font-size:14px}
+.outs div b{display:block}
+</style>
+<section class="view" id="v-routine">
+  <div class="h2row"><h2>주간 콘텐츠 루틴</h2><span class="muted" id="wkLabel"></span>
+    <span style="margin-left:auto;display:flex;gap:6px"><button class="btn ghost" id="wkPrev">← 지난주</button><button class="btn ghost" id="wkNow">이번 주</button><button class="btn ghost" id="wkNext">다음 주 →</button></span></div>
+  <div class="week" id="week"></div>
+  <div class="panel" style="margin-top:16px">
+    <h3 style="font-size:18px;margin-bottom:12px">원소스 멀티유즈 — 주제 1개로 7개 콘텐츠</h3>
+    <div class="osmu">
+      <div class="src1"><span class="sm" style="opacity:.7">이번 주 주제 (헤일로 리서치에서 고른 고객의 질문)</span><b id="topicShow">아직 정하지 않았습니다</b><input type="text" id="topicIn" placeholder="예) 스페인어 독학, 무엇부터 해야 하나요?" style="margin-top:12px;background:#ffffff1a;border-color:#ffffff40;color:inherit"></div>
+      <div class="outs" id="outs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 실행 도구 ================= -->
+<style>
+.tsel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tsel button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 15px;font-weight:600;min-height:44px}
+.tsel button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tool{display:none}.tool.on{display:block}
+.out{background:var(--acc2);border-radius:12px;padding:14px 16px;margin-top:14px}
+.out li{margin:6px 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin-top:14px}
+.kv div{background:var(--bg);border-radius:12px;padding:12px}
+.kv span{font-size:13px;color:var(--mute);display:block}
+.kv b{font-size:22px;font-variant-numeric:tabular-nums}
+.verdict{margin-top:12px;font-weight:700;font-size:17px}
+.mail{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--panel)}
+.mail .d{font-size:12.5px;font-weight:700;color:var(--acc)}
+.mail b{display:block;font-size:16px;margin:2px 0}
+.mail p{margin:4px 0 0;font-size:14.5px}
+.row2{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+</style>
+<section class="view" id="v-tools">
+  <div class="h2row"><h2>실행 도구</h2><span class="muted">교재 활동을 다인에듀 실무용으로 — 입력 내용은 자동 저장됩니다</span></div>
+  <div class="tsel" id="tsel">
+    <button data-t="dream" class="on">드림 바이어 캔버스</button>
+    <button data-t="head">HVCO 헤드라인 빌더</button>
+    <button data-t="offer">대부 오퍼 캔버스</button>
+    <button data-t="unit">단위 경제학 계산기</button>
+    <button data-t="lantern">매직 랜턴 이메일 7통</button>
+    <button data-t="time">시간 가치 계산기</button>
+  </div>
+  <div class="panel tool on" id="t-dream">
+    <h3 style="font-size:20px">드림 바이어 캔버스 — 9가지 질문</h3>
+    <p class="muted sm">세그먼트를 골라 9가지 질문에 고객이 실제로 쓰는 말로 답하세요. 회색 글씨는 생각을 여는 예시입니다.</p>
+    <div class="tsel" id="segSel" style="margin-top:10px"></div>
+    <div class="row2" id="dreamF"></div>
+  </div>
+  <div class="panel tool" id="t-head">
+    <h3 style="font-size:20px">HVCO 헤드라인 빌더</h3>
+    <p class="muted sm">빈칸을 채우면 교재의 헤드라인 공식 4가지로 자동 완성됩니다. 마음에 드는 것을 복사해 PDF 표지·옵트인 페이지·광고에 쓰세요.</p>
+    <div class="row2">
+      <div><label class="f" for="h_res">원하는 결과</label><input type="text" id="h_res" placeholder="스페인어로 자기소개를 술술 하기"></div>
+      <div><label class="f" for="h_fear">가장 두려워하는 것</label><input type="text" id="h_fear" placeholder="문법책만 붙잡다 포기하는 것"></div>
+      <div><label class="f" for="h_time">구체적 기간</label><input type="text" id="h_time" placeholder="90일"></div>
+      <div><label class="f" for="h_num">숫자</label><input type="text" id="h_num" placeholder="7"></div>
+      <div><label class="f" for="h_prob">고객의 문제</label><input type="text" id="h_prob" placeholder="스페인어 독학이 막막하세요"></div>
+      <div><label class="f" for="h_sol">우리의 해결책</label><input type="text" id="h_sol" placeholder="0→A1 로드맵"></div>
+    </div>
+    <ol class="out" id="headOut"></ol>
+  </div>
+  <div class="panel tool" id="t-offer">
+    <h3 style="font-size:20px">대부(Godfather) 오퍼 캔버스 — 7요소</h3>
+    <p class="muted sm">마법 지팡이가 있다는 마음으로 대담하게 쓴 뒤, 지킬 수 있는 수준으로 다듬으세요. 보증은 학원법 환불 기준 이상으로, 희소성은 반드시 사실이어야 합니다. 홍보 문구에 화상수업 표현은 쓰지 않습니다.</p>
+    <div class="row2" id="offerF"></div>
+  </div>
+  <div class="panel tool" id="t-unit">
+    <h3 style="font-size:20px">단위 경제학 계산기 (원화)</h3>
+    <p class="muted sm">고객 1명이 가져오는 이익(LTV)을 알면, 고객 1명을 얻는 데 얼마까지 써도 되는지(허용 CPA)가 나옵니다. 아래 숫자는 입력 예시이니 실제 값으로 바꾸세요.</p>
+    <div class="row2">
+      <div><label class="f" for="u_fee">월 수강료 (원)</label><input type="number" id="u_fee" value="200000" min="0"></div>
+      <div><label class="f" for="u_mon">평균 수강 개월 수</label><input type="number" id="u_mon" value="4" min="0" step="0.5"></div>
+      <div><label class="f" for="u_cost">원가율 (%) — 강사료·플랫폼·결제수수료</label><input type="number" id="u_cost" value="30" min="0" max="100"></div>
+      <div><label class="f" for="u_ad">광고비 (원, 한 달)</label><input type="number" id="u_ad" value="300000" min="0"></div>
+      <div><label class="f" for="u_clk">클릭 수</label><input type="number" id="u_clk" value="600" min="0"></div>
+      <div><label class="f" for="u_opt">옵트인 전환율 (%) — 클릭 → 자료 신청</label><input type="number" id="u_opt" value="20" min="0" max="100"></div>
+      <div><label class="f" for="u_call">상담 전환율 (%) — 옵트인 → 상담</label><input type="number" id="u_call" value="15" min="0" max="100"></div>
+      <div><label class="f" for="u_close">결제 전환율 (%) — 상담 → 결제</label><input type="number" id="u_close" value="40" min="0" max="100"></div>
+    </div>
+    <div class="kv" id="unitOut"></div>
+    <div class="verdict" id="unitV"></div>
+  </div>
+  <div class="panel tool" id="t-lantern">
+    <h3 style="font-size:20px">매직 랜턴 이메일 시퀀스 — 7통 초안</h3>
+    <p class="muted sm">HVCO 「스페인어 0→A1 90일 로드맵」을 받은 사람에게 이틀 간격으로 보내는 육성 시퀀스입니다. 제목은 개인 메일(P 그룹)처럼 짧게, 본문은 텍스트 위주로, 매 통 끝에 다음 메일을 예고합니다. 스티비 자동 이메일에 그대로 옮겨 쓰세요.</p>
+    <div id="mails"></div>
+  </div>
+  <div class="panel tool" id="t-time">
+    <h3 style="font-size:20px">내 시간의 가치 계산기</h3>
+    <p class="muted sm">주간 수입 ÷ 주간 근무시간 = 내 시급. 이보다 싸게 맡길 수 있는 일은 위임·자동화 대상(96%)입니다.</p>
+    <div class="row2">
+      <div><label class="f" for="tv_inc">주간 수입 (원)</label><input type="number" id="tv_inc" value="1500000" min="0"></div>
+      <div><label class="f" for="tv_hr">주간 근무시간</label><input type="number" id="tv_hr" value="60" min="1"></div>
+      <div><label class="f" for="tv_task">위임 후보 업무의 시급 (원)</label><input type="number" id="tv_task" value="15000" min="0"></div>
+    </div>
+    <div class="kv" id="tvOut"></div>
+  </div>
+</section>
+
+<!-- ================= KPI ================= -->
+<style>
+.kgrid{display:grid;gap:10px 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:end}
+.goal .big{font-size:clamp(34px,5vw,52px)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.weekbars{display:grid;gap:6px;margin-top:12px}
+.weekbars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:14px}
+.weekbars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<section class="view" id="v-kpi">
+  <div class="h2row"><h2>주간 KPI</h2><span class="muted">매주 토요일 15분 — 숫자로 보고, 숫자로 결정합니다</span></div>
+  <div class="grid g2">
+    <div class="panel">
+      <div class="goal">
+        <div><div class="muted sm">이번 달 매출 / 목표 월 1,000만원</div><div class="big" id="mRev">0원</div></div>
+        <div class="big" style="color:var(--acc)" id="mPct">0%</div>
+      </div>
+      <div class="bar" style="margin-top:10px;height:14px"><i id="mBar" style="width:0"></i></div>
+      <div class="weekbars" id="wbars"></div>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:18px">기록할 주 <span class="muted sm" id="kWeekLbl"></span></h3>
+      <div style="display:flex;gap:8px;margin-top:10px"><input type="date" id="kDate" aria-label="기록할 주의 날짜"></div>
+      <div class="kgrid" id="kForm" style="margin-top:4px"></div>
+      <p class="note">입력하면 바로 저장됩니다. 날짜는 그 주의 아무 날이나 고르면 월요일 기준 주로 묶입니다.</p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h3 style="font-size:18px;margin-bottom:8px">주별 기록</h3>
+    <div class="scroll"><table id="kTable"></table></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h3 style="font-size:18px">백업 · 다른 기기로 옮기기</h3>
+    <p class="muted sm">체크·메모·캔버스·KPI가 모두 이 브라우저에만 저장됩니다. 복사한 백업 텍스트를 다른 기기의 같은 칸에 붙여 넣고 불러오기를 누르세요.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn" id="bkCopy">백업 복사</button><button class="btn ghost" id="bkLoad">붙여 넣은 백업 불러오기</button><button class="btn ghost" id="bkReset">모든 기록 초기화</button></div>
+    <textarea id="bkText" placeholder="여기에 백업 텍스트가 표시되거나, 붙여 넣습니다"></textarea>
+    <div class="note" id="bkMsg"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= 상세 패널 ================= -->
+<style>
+#scrim{position:fixed;inset:0;background:#0007;z-index:40;display:none}
+#scrim.on{display:block}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--panel);z-index:50;transform:translateX(100%);transition:transform .25s;overflow-y:auto;padding:22px 22px 40px;border-left:1px solid var(--line)}
+#drawer.on{transform:none}
+#drawer h2{font-size:26px;margin:8px 0 6px}
+#drawer h4{font-size:14px;color:var(--mute);margin:18px 0 6px}
+#drawer .x{position:sticky;top:0;float:right;border:1px solid var(--line);background:var(--panel);border-radius:10px;width:44px;height:44px;font-size:20px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.steps li:first-child{border-top:0}
+.steps .ck{width:24px;height:24px}
+.steps li.done span{color:var(--mute);text-decoration:line-through}
+.kbox{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px}
+</style>
+<div id="scrim"></div>
+<aside id="drawer" aria-label="업무 상세"><button class="x" id="dx" aria-label="닫기">×</button><div id="dbody"></div></aside>
+
+<script>
+{
+/* ---------- 기본 데이터 ---------- */
+const VCL = "https://yalli2.github.io/vender-como-loco-hr/#/ch/";
+const CH = {
+  yt:{n:"유튜브",c:"#d4111b"}, ig:{n:"인스타그램",c:"#b1296f"}, tt:{n:"틱톡",c:"#111111"},
+  nl:{n:"뉴스레터",c:"#0f766e"}, blog:{n:"블로그",c:"#0a8f43"}, web:{n:"홈페이지·퍼널",c:"#2f5bd3"},
+  crm:{n:"상담·CRM",c:"#6d28d9"}, ads:{n:"광고",c:"#a1460a"}, b2b:{n:"B2B·B2G",c:"#475569"}
+};
+const FZ = [
+  {n:"0",p:"프롤로그",t:"억만장자처럼 생각하라",k:"판매가 모든 것을 이긴다. 4% 활동이 매출의 64%를 만든다.",a:"원장님의 4% = 카피·오퍼·상담·영상 기획. 편집·업로드·디자인은 위임·자동화."},
+  {n:"1",p:"FASE 1",t:"드림 바이어 파악",k:"구매 모드는 3%뿐. 헤일로 리서치로 고객의 정확한 언어를 찾는다.",a:"국제학교 학부모 · DELE/FLEX 준비생 · 중남미 진출 기업 · 새벽·밤 성인 학습자 4개 세그먼트."},
+  {n:"2",p:"FASE 2",t:"HVCO 미끼 만들기",k:"판매 전에 가치를 준다. 5~6쪽 보고서로 충분하다.",a:"무료 PDF 「스페인어 0→A1 90일 로드맵」, 「IGCSE 스페인어 성적 올리는 7가지」 등."},
+  {n:"3",p:"FASE 3",t:"리드 확보 (옵트인)",k:"옵트인 페이지의 유일한 목적은 연락처 받기.",a:"스티비 구독 폼이 달린 단일 목적 페이지. 모든 채널 프로필 링크가 여기로."},
+  {n:"4",p:"FASE 4",t:"대부 오퍼",k:"근거·가치·가격·결제옵션·보너스·파워 보증·진짜 희소성.",a:"감사 페이지에 1월 1+1·신학기 오퍼 → 수강 신청 폼 → 결제선생 청구서."},
+  {n:"5",p:"FASE 5",t:"트래픽",k:"단위 경제학을 알고, 트래픽 온도에 메시지를 맞춘다.",a:"틱톡·릴스·쇼츠(콜드) → 유튜브·블로그(웜) → 뉴스레터(핫). 광고는 허용 CPA 안에서만."},
+  {n:"6",p:"FASE 6",t:"매직 랜턴",k:"결과까지의 단계를 순서대로 무료로 건네며 신뢰를 쌓는다.",a:"이틀 간격 이메일 7통 + 유튜브 영상. 매 통 끝에 다음 내용 예고."},
+  {n:"7",p:"FASE 7",t:"의사처럼 판매",k:"진단 없는 처방은 의료 과실. 무압박 상담 7단계.",a:"사전 설문 → 30분 무료 레벨 진단 상담 → 고객의 단어로 2분 처방 → 침묵."},
+  {n:"8",p:"FASE 8",t:"자동화·증폭",k:"이메일 리스트는 빼앗기지 않는 자산. 도달 → 열람 → 클릭.",a:"화요일 오전 10시 정기 발송, 시퀀스 자동화, 신청→시트→출석부 연결."},
+  {n:"9",p:"피날레",t:"사업 구축자",k:"사업이 나를 위해 일하게 만든다.",a:"내가 빠져도 돌아가는 업무 비율을 분기마다 점검."}
+];
+const PER = {
+  S:{n:"단기",d:"0~30일 · 기반 세팅과 첫 전환",slots:[
+    ["S1","1주차 · 기반 세팅","2026-12-22","2026-12-28"],
+    ["S2","2주차 · 미끼와 옵트인","2026-12-29","2027-01-04"],
+    ["S3","3주차 · 콘텐츠 엔진 가동","2027-01-05","2027-01-11"],
+    ["S4","4주차 · 상담과 전환","2027-01-12","2027-01-20"]]},
+  M:{n:"중기",d:"1~4개월 · 퍼널 완성과 데이터",slots:[
+    ["M1","2월 · 퍼널 완성·데이터 축적","2027-01-21","2027-02-20"],
+    ["M2","3월 · 신학기 캠페인","2027-02-21","2027-03-20"],
+    ["M3","4월 · 최적화·확장 준비","2027-03-21","2027-04-20"]]},
+  L:{n:"장기",d:"4~12개월 · 확장과 자산화",slots:[
+    ["L1","2분기 · 광고 확장·B2B","2027-04-21","2027-06-30"],
+    ["L2","3분기 · 여름 특강·위임 체계","2027-07-01","2027-09-30"],
+    ["L3","4분기 · 브랜드 자산화·2028 준비","2027-10-01","2027-12-31"]]}
+};
+const LK = {
+  ytStudio:["YouTube Studio","https://studio.youtube.com"],
+  metaSuite:["Meta 비즈니스 스위트","https://business.facebook.com/latest/home"],
+  ig:["Instagram","https://www.instagram.com"],
+  ttStudio:["TikTok Studio","https://www.tiktok.com/tiktokstudio"],
+  ttBiz:["TikTok for Business","https://www.tiktok.com/business/"],
+  stibee:["스티비","https://stibee.com"],
+  naverBlog:["네이버 블로그","https://blog.naver.com"],
+  searchAdv:["네이버 서치어드바이저","https://searchadvisor.naver.com"],
+  gsc:["Google Search Console","https://search.google.com/search-console"],
+  naverAds:["네이버 검색광고","https://searchad.naver.com"],
+  gAds:["Google Ads","https://ads.google.com"],
+  creator:["크리에이터링크","https://creatorlink.net"],
+  home:["dainedu.net","https://www.dainedu.net"],
+  apply:["수강 신청 폼","https://yalli2.github.io/dainedu_apply/"],
+  mypdf:["PDF 자료실","https://yalli2.github.io/my_pdf/"],
+  plan1000:["DAINEDU 1000 플랜","https://yalli2.github.io/dainedu_1000/"],
+  mkt:["다인에듀 마케팅 절차","https://yalli2.github.io/dainedu_marketing/"],
+  b2bSite:["B2B 프로그램 안내","https://yalli2.github.io/dainedu_b2b/"],
+  sheets:["Google Sheets","https://sheets.google.com"],
+  forms:["Google Forms","https://forms.google.com"],
+  cal:["Google Calendar","https://calendar.google.com"],
+  admin:["Google Workspace 관리 콘솔","https://admin.google.com"],
+  capcut:["CapCut","https://www.capcut.com"],
+  soomgo:["숨고","https://soomgo.com"],
+  vcl:["Vender como loco 교육 사이트","https://yalli2.github.io/vender-como-loco-hr/"]
+};
+/* t: [id, slot, fase, channels, 4%?, 제목, [단계], 산출물, 측정, [링크]] */
+const RAW = [
+["s1a","S1",0,["crm"],1,"내 시간의 가치 계산하고 4% 업무 확정",["도구 탭 '시간 가치 계산기'로 내 시급을 계산합니다.","이번 주 한 일을 30분 단위로 적고 4%(카피·오퍼·상담·영상 기획)와 96%로 나눕니다.","96% 중 이번 달 위임·자동화할 업무 3개를 고릅니다 (예: 컷편집, 업로드, 썸네일).","4% 업무 3개를 매일 오전 가장 집중되는 시간에 고정합니다."],"4% 업무 목록 1장 + 위임 업무 3개","주당 4% 업무 시간 (목표 15시간 이상)",["vcl"]],
+["s1b","S1",1,["crm"],1,"드림 바이어 4개 세그먼트 정의 (9가지 질문)",["도구 탭 '드림 바이어 캔버스'를 엽니다.","세그먼트 A(국제학교 학부모)부터 9가지 질문에 답합니다 — 추측이 아니라 실제 상담·숨고 요청서에서 본 말로.","B(DELE·FLEX 준비생), C(중남미 진출 기업), D(새벽·밤 성인 학습자)도 같은 방식으로 채웁니다.","이번 분기 집중할 1순위 세그먼트를 정합니다."],"세그먼트별 캔버스 4장","1순위 세그먼트 1개 확정",["vcl"]],
+["s1c","S1",1,["blog","yt"],0,"헤일로 리서치 — 고객의 실제 표현 50개 수집",["키워드 3개로 검색합니다: '스페인어 독학', 'DELE A1', 'IGCSE 스페인어'.","네이버 카페·지식iN·블로그 댓글, 스페인어 독학 유튜브 영상 댓글, 숨고 요청서를 훑습니다.","고통·두려움·희망·꿈이 드러난 문장을 고객 말 그대로 구글 시트에 복사합니다 (출처 링크 함께).","가장 많이 반복된 질문 10개에 별표 — 앞으로 10주간의 콘텐츠 주제가 됩니다."],"'고객의 언어' 시트 (50문장)","반복 질문 TOP 10",["sheets"]],
+["s1d","S1",5,["yt","ig","tt","nl","blog"],0,"5개 채널 계정 정비 — 이름·프로필·링크 통일",["모든 채널 이름을 DAINEDU 표기로 통일합니다 (띄어쓰기 없이).","프로필 한 줄 = 1순위 드림 바이어에게 주는 약속 (예: '현지 10년 강사의 스페인어 0→A1 로드맵').","인스타그램은 프로페셔널 계정, 틱톡은 비즈니스 계정으로 전환합니다.","네이버 블로그 개설·정비, 스티비 계정을 만들고 발신자를 admin@dainedu.net으로 설정합니다.","프로필 링크는 모두 비워 두었다가 2주차 옵트인 페이지가 나오면 한 번에 연결합니다."],"채널 5개 프로필 정비 완료","프로필 문구·사진·이름 통일 여부",["ytStudio","metaSuite","ttBiz","naverBlog","stibee"]],
+["s1e","S1",4,["web"],1,"홍보 문구 규정 점검 (교육청 기준)",["홈페이지·신청 폼·채널 프로필에서 '1:1 화상', '그룹 화상' 표현을 찾아 '온라인 인강·방문/출강'으로 바꿉니다.","공식 제출·약관에는 '다인원격평생교육직업학원' 명칭을 씁니다.","가격·보증·마감 문구가 사실과 맞는지 확인합니다 (가짜 희소성 금지).","이 기준을 한 장으로 적어 외주 편집자에게도 공유합니다."],"홍보 문구 체크리스트 1장","수정한 문구 수",["creator","apply"]],
+["s1f","S1",8,["crm"],0,"리드·상담 관리 시트(CRM) 만들기",["구글 시트 열 구성: 날짜 · 이름 · 연락처 · 유입 채널 · 세그먼트 · 받은 자료 · 이메일 단계 · 상담일 · 중요도(1~10) · 결과 · 결제액 · 메모.","수강 신청 폼(구글 시트 접수)과 같은 파일에 탭으로 두어 한곳에서 봅니다.","유입 채널 값은 yt / ig / tt / nl / blog / ads / 지인 / 숨고로 고정합니다."],"CRM 시트 1개","매주 업데이트 여부",["sheets","apply"]],
+["s1g","S1",0,["crm"],0,"주간 루틴을 구글 캘린더 반복 일정으로 고정",["'주간 루틴' 탭의 요일별 블록을 캘린더 반복 일정으로 만듭니다.","화요일 오전 10시 '뉴스레터 발송'은 알림을 1시간 전에 설정합니다.","금요일 오후는 상담 콜 블록으로 비워 둡니다."],"반복 일정 10개","루틴 실행률 (주간 루틴 탭)",["cal"]],
+
+["s2a","S2",2,["nl","web"],1,"HVCO 1호 제작 — 「스페인어 0→A1 90일 로드맵」",["헤드라인 빌더로 제목 후보 10개를 쓰고 2개를 고릅니다.","5~6쪽 구성: 왜 대부분 3주 만에 포기하나 / 90일 단계표 / 하루 20분 루틴 / 발음 첫 관문 / 현지 10년에서 배운 생존 문장 / 다음 단계 예고.","모든 페이지가 헤일로 리서치의 반복 질문을 건드리는지 확인합니다.","표지 이미지를 만들고 PDF 자료실에 올립니다."],"PDF 1개 + 표지 이미지","다운로드 수 (주간)",["mypdf","vcl"]],
+["s2b","S2",3,["web","nl"],0,"옵트인 페이지 제작 (스티비 구독 폼 연결)",["구성 6요소를 위에서 아래로 배치: 헤드라인 → 서브헤드(무엇을·어떻게 받는지) → 매혹 불릿 5개 → PDF 표지 이미지 → 이름·이메일 폼 → 버튼.","메뉴·다른 링크를 모두 빼서 목적을 하나로 만듭니다.","스티비 구독 폼을 붙이고, 구독 즉시 웰컴 메일(PDF 링크)이 나가게 합니다.","휴대폰으로 열어 첫 화면에 헤드라인과 버튼이 보이는지 확인합니다."],"옵트인 페이지 URL","방문 → 구독 전환율 (목표 20% 이상)",["stibee","creator","vcl"]],
+["s2c","S2",4,["web"],1,"감사 페이지 = 대부 오퍼 1호 (1월 1+1)",["도구 탭 '대부 오퍼 캔버스'로 1월 1+1을 7요소로 다시 씁니다.","근거: 2027년 1월 직강 개강 기념 / 보너스: HVCO 2호·레벨 진단 / 결제: 결제선생 분할 안내.","보증에 이름을 붙입니다 — 학원법 환불 기준 이상, 지킬 수 있는 범위로.","희소성은 실제 반 정원으로만 표기하고, 버튼은 수강 신청 폼으로 연결합니다."],"감사 페이지 1개","감사 페이지 → 신청 폼 클릭률",["apply","vcl"]],
+["s2d","S2",5,["yt","ig","tt","blog"],0,"모든 채널 링크를 옵트인 페이지 하나로 연결",["옵트인 페이지 주소 뒤에 채널 표시를 붙입니다: ?src=yt, ?src=ig, ?src=tt, ?src=blog.","유튜브 채널 링크·인스타·틱톡 프로필 링크·블로그 상단 배너에 각각 넣습니다.","스티비 구독 폼에 숨은 필드(유입 채널)를 두거나, 채널별로 다른 구독 그룹을 만듭니다."],"채널별 추적 링크 4개","채널별 구독자 수",["stibee","ytStudio","metaSuite","ttStudio"]],
+["s2e","S2",8,["nl"],1,"웰컴 + 매직 랜턴 1~3통 작성",["도구 탭 '매직 랜턴 이메일 7통'의 1~3통을 원장님 말투로 고칩니다.","제목은 2~4단어로 개인 메일처럼 (41~50자 구간은 피합니다).","스티비 자동 이메일에 0일·2일·4일 간격으로 등록합니다.","본인 Gmail·네이버 메일로 테스트 발송해 받은편지함에 들어가는지 확인합니다."],"자동 메일 3통","오픈율·클릭률",["stibee"]],
+["s2f","S2",3,["blog","web"],0,"검색 등록 — 네이버 서치어드바이저·구글 서치콘솔",["dainedu.net과 네이버 블로그를 네이버 서치어드바이저에 등록합니다.","dainedu.net을 구글 서치콘솔에 등록하고 사이트맵을 제출합니다.","옵트인 페이지 제목·설명(메타)을 HVCO 헤드라인으로 맞춥니다."],"검색 등록 2건","검색 유입 수 (월간)",["searchAdv","gsc"]],
+
+["s3a","S3",5,["yt"],1,"유튜브 롱폼 1호 (7~10분) — HVCO 주제 확장",["주제: 반복 질문 TOP 10 중 1번 (예: '스페인어 독학, 무엇부터?').","구성: 훅 15초 → 고객의 고통 → 단계별 해결 3가지 → 로드맵 PDF 소개 → 다음 영상 예고.","설명란 첫 줄과 고정 댓글에 옵트인 링크(?src=yt)를 넣습니다.","엔드스크린에 다음 영상 + 구독 버튼."],"롱폼 영상 1편","설명란 링크 클릭 수, 평균 시청 지속률",["ytStudio"]],
+["s3b","S3",5,["ig","tt","yt"],0,"롱폼 → 숏폼 3편 잘라 세 채널 동시 업로드",["롱폼에서 30~45초 구간 3개를 고릅니다 (질문형 훅이 있는 부분).","첫 2초 안에 자막으로 질문을 띄웁니다.","CapCut으로 9:16 편집 후 쇼츠·릴스·틱톡에 같은 날 올립니다.","캡션 마지막 줄: '무료 로드맵은 프로필 링크에서'."],"숏폼 3편 × 3채널","3초 유지율, 프로필 방문 수",["capcut","ytStudio","metaSuite","ttStudio"]],
+["s3c","S3",5,["blog"],0,"블로그 롱폼 2편 (검색 키워드형)",["키워드 2개: '스페인어 독학 순서', 'DELE A1 준비 기간'.","제목에 키워드를 앞쪽에, 본문 2,000자 이상, 소제목 4~5개.","본문 중간과 끝에 HVCO 배너 (옵트인 링크 ?src=blog).","유튜브 롱폼을 본문에 넣어 체류 시간을 늘립니다."],"블로그 글 2편","검색 유입·배너 클릭",["naverBlog"]],
+["s3d","S3",8,["nl"],0,"뉴스레터 첫 정기 발송 (화요일 10:00)",["구성: 짧은 인사 → 이번 주 유튜브 영상 핵심 3줄 → 실전 문장 1개 → 다음 주 예고.","디자인보다 텍스트 위주, 친구에게 말하듯.","정기 발송 그룹과 자동 시퀀스 그룹이 겹치지 않게 설정합니다."],"정기 뉴스레터 1회","오픈율·클릭률",["stibee"]],
+["s3e","S3",5,["ig"],0,"인스타 하이라이트 4개 정리",["무료 자료 · 커리큘럼 · 원장 소개(도미니카·적도기니·칠레 10년) · 수강 후기 순서로 만듭니다.","후기는 동의를 받은 실제 후기만 올립니다."],"하이라이트 4개","프로필 방문 → 링크 클릭률",["metaSuite"]],
+["s3f","S3",1,["tt","ig"],1,"콜드 트래픽용 훅 20개 쓰기",["시장의 60%는 자기 문제를 모릅니다 — 질문으로 깨웁니다.","예) '¿Qué tal?'에 '좋아요'로 답하면 어색한 이유 / 칠레 현장에서 첫날 들은 말.","헤일로 시트의 고객 표현을 그대로 훅 문장에 넣습니다.","20개를 2주간 매일 1개씩 쓰고 성과 상위 3개를 다시 활용합니다."],"훅 20개 목록","3초 유지율 상위 3개",["vcl"]],
+["s3g","S3",7,["crm"],1,"상담 사전 설문(구글 폼) 만들기",["질문 6개: 이름·연락처 / 지금 레벨 / 왜 스페인어인가 / 언제까지 무엇을 이루고 싶은가 / 전에 시도한 방법 / 중요도 1~10.","응답이 CRM 시트로 들어가게 연결합니다.","감사 페이지와 이메일 5통째에 설문 링크를 넣습니다."],"사전 설문 폼","설문 제출 수",["forms","sheets"]],
+
+["s4a","S4",7,["crm"],1,"무료 레벨 진단 상담 30분 슬롯 주 5개 열기",["구글 캘린더 예약 일정으로 30분 슬롯 5개를 엽니다.","사전 설문을 낸 사람에게만 예약 링크를 보냅니다 — 고객이 도움을 요청하는 구조.","상담 전날 설문 답변을 읽고 진단 메모를 준비합니다."],"예약 링크 1개","주간 상담 수 (목표 5건)",["cal"]],
+["s4b","S4",7,["crm"],1,"세일즈 콜 7단계 스크립트 + 롤플레이",["기준 교육 사이트 FASE 7의 7단계로 질문을 씁니다: 왜 → 어디로 → 시인 → 가치 제공 → 약속 → 처방 → 클로징.","처방은 2분 안에, 고객이 쓴 단어로, 결과 중심으로.","가격을 말한 뒤에는 침묵합니다.","가족이나 강사와 롤플레이 카드로 1회 연습합니다."],"스크립트 1장","상담 → 결제 전환율",["vcl"]],
+["s4c","S4",6,["nl"],1,"매직 랜턴 4~7통 완성 → 자동화",["4통: 하루 20분 루틴표 / 5통: 자가 레벨 진단 + 상담 설문 / 6통: 대부 오퍼 / 7통: P.S. 리마인드와 FAQ.","각 통 끝에 다음 메일 예고 문장을 넣습니다.","스티비에서 6일·8일·10일·12일 간격으로 등록합니다."],"자동 메일 7통 전체","시퀀스 완주율, 상담 신청 수",["stibee"]],
+["s4d","S4",8,["crm","ig"],0,"후기 수집 루틴 만들기",["수강 2주차에 짧은 설문(만족한 점·변화·게시 동의)을 보냅니다.","동의한 후기만 이름 일부를 가려 인스타 하이라이트·블로그에 올립니다.","후기는 절대 지어내지 않습니다."],"후기 설문 폼","월간 게시 가능 후기 수",["forms"]],
+["s4e","S4",5,["ads"],1,"단위 경제학 1차 계산",["도구 탭 계산기에 실제 수강료·평균 수강 개월·원가율을 넣습니다.","허용 CPA(고객 1명 획득에 쓸 수 있는 최대 비용)를 확인합니다.","이 숫자를 2월 광고 테스트의 상한선으로 적어 둡니다."],"LTV·허용 CPA 메모","허용 CPA",[]],
+["s4f","S4",0,["crm"],1,"30일 회고 — KPI 입력과 다음 달 4% 재설정",["KPI 탭에 4주 숫자를 모두 입력합니다.","가장 많은 구독자를 데려온 채널 1개, 가장 적은 채널 1개를 표시합니다.","다음 달 4% 업무 3개를 다시 정합니다."],"30일 회고 메모","옵트인·상담·결제 수",["plan1000"]],
+
+["m1a","M1",2,["nl","web"],1,"HVCO 2호 — 「IGCSE·국제학교 스페인어 성적 올리는 7가지」",["대상: 세그먼트 A(국제학교 학부모).","시험 형식별(말하기·쓰기) 점수 올리는 방법 7가지를 5~6쪽으로.","별도 옵트인 페이지 + 학부모용 매직 랜턴 3통."],"PDF 2호 + 옵트인 페이지","학부모 세그먼트 구독자 수",["mypdf","stibee"]],
+["m1b","M1",2,["b2b"],0,"HVCO 3호(B2B) — 「중남미 현장 생존 스페인어 50문장」",["원장님의 도미니카·적도기니·칠레 현장 경험을 근거로.","건설·제조 현장 상황별(안전·회의·현지 직원 관리) 문장 구성.","B2B 안내 사이트와 연결된 인사 담당자용 옵트인 페이지."],"PDF 3호","B2B 문의 수",["b2bSite","mypdf"]],
+["m1c","M1",5,["yt"],1,"유튜브 롱폼 주 1편 고정 (4편)",["반복 질문 TOP 10을 순서대로 시리즈화합니다.","매 편 같은 구조와 같은 설명란 링크.","재생목록 '스페인어 0→A1'로 묶습니다."],"롱폼 4편","구독자 증가, 설명란 클릭",["ytStudio"]],
+["m1d","M1",5,["ig","tt"],0,"숏폼 주 5편 예약 발행",["롱폼 1편당 숏폼 3편 + 독립 숏폼 2편.","기존 스페인어 릴스 50편 중 반응 좋은 주제를 다시 편집해 틱톡에도 올립니다.","같은 영상이라도 캡션·첫 자막은 채널에 맞게."],"숏폼 20편/월","팔로워 증가, 프로필 링크 클릭",["metaSuite","ttStudio","capcut"]],
+["m1e","M1",5,["blog"],0,"블로그 주 2편 + 키워드 맵 20개",["구매 모드(3%) 키워드 20개 목록: 'DELE 인강', '스페인어 과외', 'FLEX 스페인어 준비' 등.","매주 2개씩 글로 씁니다.","글마다 HVCO 배너와 유튜브 영상."],"블로그 8편/월","검색 유입 상위 키워드",["naverBlog","searchAdv"]],
+["m1f","M1",8,["nl"],0,"뉴스레터 제목 A/B 테스트",["매주 제목 2종을 20%씩 보내고 이긴 제목을 나머지 60%에.","결과를 CRM 시트 '이메일' 탭에 기록합니다.","4주 뒤 이긴 제목의 공통점을 정리합니다."],"A/B 결과 4회","오픈율 추이",["stibee","sheets"]],
+["m1g","M1",5,["ads"],1,"네이버 검색광고 소액 테스트 (구매 모드 3%)",["키워드: 'DELE 학원', '스페인어 인강', 'FLEX 스페인어'.","광고 문구는 판매가 아니라 클릭을 팝니다 → 옵트인 페이지로.","하루 예산을 작게 시작하고 2주 후 CPA를 계산기 허용치와 비교합니다."],"광고 그룹 1개","클릭당 비용, 옵트인당 비용",["naverAds"]],
+["m1h","M1",5,["ig","ads"],0,"성과 상위 릴스 1편 광고 부스트",["지난 4주 릴스 중 저장·공유가 가장 많은 1편을 고릅니다.","목표는 프로필 방문 또는 링크 클릭으로.","1주 운영 후 CPA를 기록합니다."],"부스트 1회","링크 클릭당 비용",["metaSuite"]],
+["m1i","M1",7,["crm"],1,"상담 → 결제 전환율 측정과 스크립트 개선",["상담마다 결과와 거절 이유를 CRM에 남깁니다.","가장 많이 나온 반론 3개에 대한 답을 스크립트에 추가합니다.","중요도 5 이하 고객은 정중히 마무리하고 뉴스레터로 계속 돌봅니다."],"개선된 스크립트","전환율 (목표 40%)",["sheets","vcl"]],
+["m1j","M1",1,["crm"],1,"파워 4% 고객 분석",["결제 금액·기간 상위 고객의 공통점(나이대·목적·유입 채널)을 찾습니다.","그 고객이 쓰던 표현을 드림 바이어 캔버스에 추가합니다.","광고 타기팅과 콘텐츠 주제를 그 고객에 맞춥니다."],"업데이트된 캔버스","상위 고객 유입 채널",["sheets"]],
+
+["m2a","M2",4,["web","nl"],1,"3월 신학기 대부 오퍼 2호",["대상: 국제학교·대학생 (세그먼트 A·B).","근거: 신학기 / 보너스: 시험 대비 자료 / 보증: 성과와 연결된 구체적 약속.","2월 말 뉴스레터와 감사 페이지에 먼저 공개합니다."],"오퍼 페이지 1개","신학기 결제 수",["apply","stibee"]],
+["m2b","M2",5,["yt"],0,"구독자 질문 답변 영상 시리즈",["댓글·DM·설문 질문을 모아 한 편에 3개씩 답합니다.","질문자 닉네임을 언급해 커뮤니티 느낌을 만듭니다."],"답변 영상 2편","댓글 수",["ytStudio"]],
+["m2c","M2",5,["tt"],0,"틱톡 댓글 답글 영상 + 트렌드 사운드",["질문 댓글에 영상으로 답하는 기능을 주 2회 씁니다.","교육 콘텐츠에 맞는 트렌드 사운드만 고릅니다."],"답글 영상 8편/월","프로필 방문 수",["ttStudio"]],
+["m2d","M2",8,["nl"],0,"뉴스레터 세그먼트 분리 (학부모 / 성인 / B2B)",["구독 그룹을 HVCO별로 나눕니다.","공통 본문 + 그룹별 마지막 단락만 다르게."],"구독 그룹 3개","그룹별 클릭률",["stibee"]],
+["m2e","M2",4,["b2b"],1,"B2B 인사 담당자용 제안 메일 시퀀스",["HVCO 3호를 받은 담당자에게 3통: 현장 사례 → 프로그램 안내 → 무료 진단 미팅 제안.","B2B 프로그램 안내 사이트 링크를 넣습니다."],"B2B 메일 3통","미팅 수",["b2bSite","stibee"]],
+["m2f","M2",3,["web"],0,"옵트인 페이지 헤드라인 A/B 테스트",["헤드라인만 다른 두 버전을 2주씩 운영합니다.","전환율이 높은 쪽을 남기고 다음 요소(불릿)를 테스트합니다."],"테스트 결과 1건","구독 전환율",["creator"]],
+["m2g","M2",9,["crm"],1,"96% 업무 위임 시작",["영상 컷편집·자막·업로드를 외주 또는 AI 자동화로 넘깁니다.","업무별 1장짜리 작업 지침(SOP)을 씁니다.","원장님은 기획·출연·카피·상담에만 시간을 씁니다."],"SOP 3장","주당 4% 업무 시간",[]],
+
+["m3a","M3",5,["ads"],1,"허용 CPA 안의 채널만 예산 2배",["2~3월 광고 데이터를 계산기에 넣습니다.","CPA가 허용치보다 낮은 채널만 예산을 늘리고 나머지는 멈춥니다."],"4월 광고 예산표","전체 CPA",["naverAds","metaSuite"]],
+["m3b","M3",6,["nl","yt"],0,"매직 랜턴 2번째 시퀀스 — DELE 대비반",["DELE 준비생의 Before → After를 정의합니다.","영역별(듣기·읽기·쓰기·말하기) 무료 팁을 단계별 메일 + 영상으로.","마지막 통에 DELE 대비반 오퍼."],"DELE 시퀀스 7통","시퀀스 → 상담 전환",["stibee","ytStudio"]],
+["m3c","M3",8,["nl","web"],0,"이메일 도달률 점검 — 도메인 인증",["Google Workspace 관리 콘솔에서 dainedu.net DKIM 서명을 켭니다.","스티비 발신 도메인 인증을 마칩니다.","스팸함으로 가는지 주요 메일 서비스로 테스트합니다."],"도메인 인증 완료","도달률·스팸 신고율",["admin","stibee"]],
+["m3d","M3",7,["crm"],0,"상담 콜 리뷰 주 1회",["고객 동의를 받은 상담만 메모나 녹음으로 돌아봅니다.","7단계 중 빠진 단계를 표시합니다."],"리뷰 노트","전환율 변화",[]],
+["m3e","M3",1,["crm"],1,"3개월 데이터 리뷰 — 집중 채널 2개 선택",["채널별 구독자당 비용과 결제까지 간 비율을 비교합니다.","성과 상위 2개 채널에 시간 70%를 배정합니다.","하위 채널은 재활용 업로드만 유지합니다."],"채널 우선순위표","채널별 결제 기여",["plan1000"]],
+
+["l1a","L1",5,["yt"],0,"유튜브 재생목록 레벨별 체계화",["입문·초급·DELE·여행·중남미 문화로 재생목록을 정리합니다.","모든 영상 엔드스크린을 해당 HVCO로 연결합니다."],"재생목록 5개","재생목록 시청 시간",["ytStudio"]],
+["l1b","L1",5,["ads","yt"],0,"유튜브 광고 — 콜드 고객용 교육형 퍼널",["반응 좋은 롱폼 1편을 인스트림 광고로 집행합니다.","목표는 판매가 아닌 옵트인."],"광고 캠페인 1개","옵트인당 비용",["gAds"]],
+["l1c","L1",4,["b2b"],1,"B2B·B2G 하반기 제안 (평생학습관·기업)",["평생학습관 하반기 공고 일정을 확인합니다.","대부 오퍼 구조로 기관용 제안서를 다시 씁니다.","HVCO 3호 구독 기업에 먼저 제안합니다."],"제안서 3건","수주 건수",["b2bSite"]],
+["l1d","L1",2,["blog","web"],0,"HVCO 라이브러리 5종 완성",["로드맵 · IGCSE · 현장 생존 문장 · DELE 체크리스트 · 여행 스페인어 카드.","블로그 상단 고정 글과 PDF 자료실에 모읍니다."],"HVCO 5종","자료별 다운로드 수",["mypdf","naverBlog"]],
+["l1e","L1",4,["web","nl"],1,"여름방학 특강 오퍼 설계 (6월 사전 예약)",["대상별 특강 2종을 정합니다.","사전 예약 혜택은 실제 정원 기준으로.","6월 뉴스레터에 먼저 공개합니다."],"특강 오퍼 2종","사전 예약 수",["apply"]],
+["l1f","L1",8,["web","crm"],0,"신청 → 시트 → 이메일 → 출석부 연결 점검",["수강 신청 폼 접수부터 결제선생 청구, 출석부 등록까지 흐름을 직접 한 번 따라가 봅니다.","끊긴 단계는 자동화하거나 체크리스트로 만듭니다."],"흐름도 1장","신청 후 첫 수업까지 걸린 일수",["apply","sheets"]],
+
+["l2a","L2",5,["yt","ig","tt","nl"],1,"여름 특강 캠페인 실행 (7~8월)",["콘텐츠 주제를 특강 주제에 맞춰 4주간 집중합니다.","뉴스레터 3통 + 숏폼 12편 + 롱폼 2편."],"캠페인 1회","특강 매출",["plan1000"]],
+["l2b","L2",8,["crm"],0,"콘텐츠 운영 위임 체계 문서화",["기획→촬영→편집→업로드→배포 전 과정 SOP.","주간 체크 회의 30분으로 품질을 관리합니다."],"운영 매뉴얼 1부","원장님 주당 제작 시간",[]],
+["l2c","L2",1,["blog","yt"],0,"하반기 드림 바이어 재조사 (헤일로 2차)",["상반기 고객 질문과 검색어 변화를 다시 수집합니다.","캔버스를 업데이트하고 콘텐츠 주제를 교체합니다."],"헤일로 시트 2차","새 반복 질문 TOP 10",["sheets"]],
+["l2d","L2",5,["ig","tt"],0,"크리에이터 협업 1회",["스페인어·중남미 여행 분야 크리에이터 3명을 골라 협업을 제안합니다.","공동 콘텐츠 1편 + HVCO 공동 배포."],"협업 콘텐츠 1편","협업 유입 구독자",["metaSuite"]],
+["l2e","L2",7,["crm"],0,"상담 담당자 교육 — 기준 교육 사이트 활용",["Vender como loco 교육 사이트 FASE 7을 강사 모드로 함께 학습합니다.","롤플레이 카드로 3회 연습 후 실제 상담에 투입합니다."],"교육 1회","담당자 전환율",["vcl"]],
+
+["l3a","L3",4,["web","nl"],1,"2028 연간 멤버십 오퍼 설계 (LTV 올리기)",["평균 수강 개월을 늘리는 연간 과정 오퍼를 설계합니다.","단위 경제학 계산기로 LTV 변화를 확인합니다."],"멤버십 오퍼 1개","평균 수강 개월",["apply"]],
+["l3b","L3",8,["nl"],0,"이메일 리스트 정리와 재참여 캠페인",["6개월 이상 열지 않은 구독자에게 재참여 메일 2통.","반응 없으면 정리해 도달률을 지킵니다."],"정리된 리스트","활성 구독자 수",["stibee"]],
+["l3c","L3",6,["crm","nl"],0,"수강생 추천 프로그램",["추천한 사람·추천받은 사람 모두에게 실제로 줄 수 있는 혜택을 정합니다.","수강 3개월차 메일에 안내합니다."],"추천 안내 1장","추천 유입 수",["stibee"]],
+["l3d","L3",5,["yt","ig","tt","nl","blog"],0,"2027 겨울 프로모션 준비",["11월 중 12월 캠페인 오퍼·콘텐츠 일정을 확정합니다.","올해 1월 1+1 결과를 바탕으로 오퍼를 고칩니다."],"겨울 캠페인 계획","전년 대비 결제 수",["plan1000"]],
+["l3e","L3",9,["crm"],1,"연간 회고 — 사업 구축자 점검",["올해 KPI 전체를 돌아봅니다.","내가 빠져도 돌아가는 업무 비율을 계산합니다.","2028년 4% 업무를 새로 정합니다."],"연간 회고서","월 매출 1,000만원 달성 개월 수",["plan1000","vcl"]]
+];
+const TASKS = RAW.map(r=>({id:r[0],s:r[1],f:r[2],c:r[3],k:!!r[4],t:r[5],st:r[6],o:r[7],m:r[8],l:r[9]}));
+const SLOT = {}; Object.entries(PER).forEach(([p,v])=>v.slots.forEach(s=>SLOT[s[0]]={id:s[0],p,n:s[1],a:s[2],b:s[3]}));
+
+const ROUTINE = [
+  ["월",[["헤일로 리서치 30분 → 이번 주 주제 1개 확정","4% · 기획"],["블로그 롱폼 1편 발행 (키워드형)","블로그"]]],
+  ["화",[["10:00 뉴스레터 발송","뉴스레터 · P 그룹 제목"],["숏폼 1편 (블로그 요약)","틱톡·릴스·쇼츠"]]],
+  ["수",[["유튜브 롱폼 촬영·발행 (7~10분)","4% · 유튜브"],["설명란·고정 댓글 옵트인 링크 확인","유튜브"]]],
+  ["목",[["롱폼 → 숏폼 3편 컷편집·예약","위임 가능"],["인스타 카드뉴스 1편","인스타그램"]]],
+  ["금",[["상담 콜 블록 — 세일즈 콜 7단계","4% · 상담"],["후기·질문 수집 → 다음 주 주제 후보","CRM"]]],
+  ["토",[["숏폼 1편 + 댓글·DM 답변 30분","인스타·틱톡"],["KPI 입력 15분","KPI 탭"]]],
+  ["일",[["주간 회고 — 다음 주 4% 업무 3개 정하기","4%"],["쉬기","재충전"]]]
+];
+const OSMU = [
+  ["blog","블로그 롱폼","월 · 검색 키워드 제목"],["nl","뉴스레터","화 10:00 · 핵심 3줄 + 예고"],["yt","유튜브 롱폼","수 · 7~10분"],
+  ["yt","쇼츠","목 · 롱폼에서 1편"],["ig","릴스 + 카드뉴스","목 · 롱폼에서 1편"],["tt","틱톡","목·토 · 훅 질문형"],["crm","상담 질문","금 · 상담에서 실제로 확인"]
+];
+const CHHUB = [
+  {k:"tt",role:"콜드 — 문제를 모르는 60% 깨우기",temp:"콜드 (틴더 트래픽)",freq:"주 5편 · 15~45초",con:"프로필 링크 → 옵트인(?src=tt). 캡션 마지막 줄에 '무료 로드맵은 프로필에서'.",idea:["'¿Qué tal?'에 '좋아요'로 답하면 안 되는 이유","칠레 건설 현장 첫날 들은 스페인어","스페인어 ㄲ·ㄸ·ㅃ 발음 30초 교정","중남미에서 절대 하면 안 되는 손짓"],kpi:"3초 유지율 · 프로필 방문",links:["ttStudio","ttBiz","capcut"]},
+  {k:"ig",role:"콜드→웜 — 관계와 증거(후기)",temp:"콜드·웜",freq:"릴스 주 3 · 카드뉴스 주 1 · 스토리 매일",con:"프로필 링크 → 옵트인(?src=ig). 하이라이트에 무료 자료·후기·커리큘럼·원장 소개.",idea:["현지 10년 강사의 하루 표현 카드뉴스","수강생 변화 후기 (동의 받은 것만)","DELE 시험 D-30 체크리스트","스토리 퀴즈 — 오늘의 한 문장"],kpi:"저장·공유 수 · 링크 클릭",links:["metaSuite","ig","capcut"]},
+  {k:"yt",role:"웜 — 신뢰 쌓기 (매직 랜턴의 영상 축)",temp:"웜 (두 번째 데이트)",freq:"롱폼 주 1 (7~10분) · 쇼츠 주 3",con:"설명란 첫 줄·고정 댓글 → 옵트인(?src=yt). 엔드스크린 → 다음 영상. 매직 랜턴 이메일에 영상 링크.",idea:["스페인어 독학, 무엇부터? 90일 로드맵","DELE A1 합격까지 영역별 준비법","도미니카·적도기니·칠레에서 배운 생존 스페인어","IGCSE 스페인어 말하기 고득점 구조"],kpi:"시청 지속률 · 설명란 클릭 · 구독자",links:["ytStudio"]},
+  {k:"blog",role:"구매 모드 3% — 검색으로 찾아오는 고객",temp:"웜·핫 (검색 의도)",freq:"주 2편",con:"본문 중간·끝 HVCO 배너 → 옵트인(?src=blog). 유튜브 영상 삽입.",idea:["스페인어 독학 순서 총정리","DELE A1 준비 기간과 공부법","FLEX 스페인어 점수 올리는 방법","스페인어 과외 vs 인강 비교"],kpi:"검색 유입 · 배너 클릭",links:["naverBlog","searchAdv","gsc"]},
+  {k:"nl",role:"핫 — 판매가 일어나는 곳 (빼앗기지 않는 자산)",temp:"핫 (이미 관계가 있는 고객)",freq:"화 10:00 정기 + 자동 시퀀스",con:"구독 즉시 웰컴(PDF) → 이틀 간격 매직 랜턴 7통 → 대부 오퍼 → 수강 신청 폼.",idea:["이번 주 영상 핵심 3줄 + 실전 문장","원장 현지 이야기 한 편","수강생 질문 답변","다음 주 예고"],kpi:"오픈율 · 클릭률 · 상담 신청",links:["stibee"]},
+  {k:"web",role:"전환 — 옵트인 · 감사(오퍼) · 신청",temp:"모든 온도가 모이는 곳",freq:"상시",con:"옵트인 페이지 → 감사 페이지(대부 오퍼) → 수강 신청 폼 → 결제선생 청구서 → 출석부.",idea:["옵트인 헤드라인 A/B","감사 페이지 보증에 이름 붙이기","신청 폼 항목 줄이기","휴대폰 첫 화면 점검"],kpi:"옵트인 전환율 · 신청 수",links:["apply","creator","home","mypdf"]}
+];
+const SEG = [
+  {k:"A",n:"국제학교 학부모"},{k:"B",n:"DELE·FLEX 준비생"},{k:"C",n:"중남미 진출 기업"},{k:"D",n:"새벽·밤 성인 학습자"}
+];
+const DQ = [
+  ["where","① 어디에 모이나요?",{A:"학교 학부모 단톡방, 지역 맘카페",B:"대학 커뮤니티, 시험 준비 카페",C:"해외건설·무역 실무자 모임, 링크드인",D:"출퇴근 지하철, 유튜브 자기계발 채널"}],
+  ["info","② 정보는 어디서 얻나요?",{A:"다른 학부모 추천, 학원 블로그",B:"합격 후기 블로그, 유튜브",C:"회사 교육 담당자, 협회 공지",D:"유튜브, 인스타 릴스"}],
+  ["pain","③ 가장 큰 좌절·도전은?",{A:"아이 성적이 안 오르는데 이유를 모름",B:"독학으로 말하기·쓰기 준비가 안 됨",C:"현지 직원과 소통이 안 돼 일이 늦어짐",D:"시간이 없어 매번 작심삼일"}],
+  ["hope","④ 희망·꿈·욕망은?",{A:"IGCSE·IB에서 좋은 점수",B:"한 번에 자격증 합격 → 취업",C:"현장에서 통역 없이 지시하기",D:"스페인·중남미 여행에서 대화하기"}],
+  ["fear","⑤ 가장 큰 두려움은?",{A:"입시에서 뒤처지는 것",B:"시험비만 날리고 떨어지는 것",C:"오해로 사고·손실이 나는 것",D:"또 돈만 내고 포기하는 것"}],
+  ["talk","⑥ 선호하는 소통 방식은?",{A:"카톡, 짧은 전화",B:"DM, 이메일",C:"공식 이메일, 미팅",D:"카톡, 이메일"}],
+  ["words","⑦ 실제로 쓰는 표현·용어는?",{A:"'스페인어 내신', '말하기 점수'",B:"'DELE A2 독학', '한 달 컷'",C:"'현장 스페인어', '현채인 관리'",D:"'왕초보', '하루 20분'"}],
+  ["day","⑧ 하루 일과는?",{A:"아이 등하교, 저녁에 숙제 확인",B:"수업·알바 후 밤 공부",C:"현장 출근 6시, 저녁 보고",D:"출근 전 새벽, 퇴근 후 밤"}],
+  ["want","⑨ 무엇을 가장 원하나요?",{A:"믿고 맡길 전문가",B:"합격까지의 정확한 로드맵",C:"바로 쓰는 문장과 짧은 교육",D:"부담 없는 꾸준한 루틴"}]
+];
+const OF = [
+  ["why","① 근거 — 왜 이렇게 파격적인가","2027년 1월 직강 개강 기념, 첫 달 수강생 후기를 모으기 위해"],
+  ["value","② 가치 쌓기 — 받는 것 전부와 각각의 가치","로드맵 PDF, 레벨 진단 상담, 주간 과제 피드백, 학습 사이트 이용"],
+  ["price","③ 가격","한 달 수강료로 두 달 (1+1)"],
+  ["pay","④ 결제 옵션","결제선생 청구서, 분할 안내"],
+  ["bonus","⑤ 보너스","HVCO 2호 PDF, 발음 교정 영상 묶음"],
+  ["guar","⑥ 파워 보증 (이름 붙이기)","'첫 2주 만족 보증' — 학원법 환불 기준 이상, 지킬 수 있는 약속으로"],
+  ["scar","⑦ 진짜 희소성","반별 실제 정원과 실제 마감일"],
+  ["obj","반론 3가지와 넘는 방법","시간이 없다 → 하루 20분 루틴 / 독학과 뭐가 다르나 → 진단과 피드백 / 비싸다 → 1+1과 보증"]
+];
+const MAILS = [
+  ["0일차 · 구독 즉시","로드맵 보내드려요","PDF 링크 + 원장 소개 세 줄(도미니카·적도기니·칠레 10년). 마지막 줄: '이틀 뒤, 첫 주에 가장 많이 틀리는 발음 하나 알려드릴게요.'"],
+  ["2일차","이거 하나만 고치면","ㄲ·ㄸ·ㅃ 발음 규칙 3분 영상 링크. 오늘 바로 따라 할 단어 5개. 예고: 칠레 현장에서 제가 한 첫 실수."],
+  ["4일차","칠레에서 한 실수","현장 에피소드 한 편 + 거기서 배운 생존 문장 10개. 예고: 하루 20분 루틴표."],
+  ["6일차","하루 20분이면 됩니다","요일별 20분 루틴 체크리스트(무료 가치). '이번 주에 해 보시고 답장으로 어땠는지 알려 주세요.'"],
+  ["8일차","지금 어느 단계세요?","자가 레벨 진단 10문항 + 상담 사전 설문 링크. 진단 결과에 맞는 다음 영상 추천."],
+  ["10일차","1월 반 안내","대부 오퍼: 근거 → 받는 것 → 가격(1+1) → 결제선생 → 보너스 → 보증 → 실제 정원. 버튼: 수강 신청 폼."],
+  ["12일차","P.S. 마감 전에","자주 받은 질문 3가지(시간·독학과 차이·비용)에 답하고 실제 마감일을 한 번 더. 추신에 핵심 혜택 한 줄."]
+];
+const KF = [["lead","옵트인 (신규 구독)"],["call","상담"],["pay","결제 건수"],["rev","매출 (원)"],["yt","유튜브 구독자"],["ig","인스타 팔로워"],["tt","틱톡 팔로워"],["nl","뉴스레터 구독자"],["blog","블로그 주간 방문"]];
+const GOAL = 10000000;
+
+/* ---------- 상태 ---------- */
+const KEY = "dainedu-todo-v1";
+let S = {done:{},sub:{},memo:{},custom:[],rt:{},kpi:{},canv:{},topic:{},per:null,fch:[],ff:"",f4:false,hide:false,tool:"dream",seg:"A"};
+const blank = JSON.parse(JSON.stringify(S));
+function load(d){
+  let x = d && d.done ? d : null;
+  if(!x){ try{ x = JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){} }
+  if(x) S = Object.assign(JSON.parse(JSON.stringify(blank)), x);
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+window.claude?.hot?.snapshot?.(()=>S);
+
+/* ---------- 유틸 ---------- */
+const $ = id=>document.getElementById(id);
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd = s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmtD = s=>{const d=pd(s);return `${d.getMonth()+1}.${d.getDate()}`};
+const ymd = d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const today = ()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const monday = d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const won = n=>Math.round(n).toLocaleString("ko-KR")+"원";
+const all = ()=>TASKS.concat(S.custom);
+const tById = id=>all().find(t=>t.id===id);
+const curSlot = ()=>{const t=today();let hit=null;Object.values(SLOT).forEach(s=>{if(t>=pd(s.a)&&t<=pd(s.b))hit=s});if(!hit)hit=t<pd("2026-12-22")?SLOT.S1:SLOT.L3;return hit};
+const pct = arr=>arr.length?Math.round(arr.filter(t=>S.done[t.id]).length/arr.length*100):0;
+const chips = t=>`<span class="chip ph">${esc(FZ[t.f]?.p||"")}</span>${t.k?'<span class="chip k4">4% 직접</span>':''}${t.c.map(c=>`<span class="chip ch" style="--c:${CH[c]?.c||"#555"}">${esc(CH[c]?.n||c)}</span>`).join("")}`;
+const ckBtn = (id,on,lbl)=>`<button class="ck${on?" on":""}" data-ck="${esc(id)}" aria-pressed="${on}" aria-label="${esc(lbl)} 완료 표시"></button>`;
+const taskLi = t=>`<li class="${S.done[t.id]?"done":""}">${ckBtn(t.id,!!S.done[t.id],t.t)}<div class="tt"><button data-open="${esc(t.id)}">${esc(t.t)}</button><div class="meta">${chips(t)}</div></div></li>`;
+const linkA = k=>LK[k]?`<a href="${LK[k][1]}" target="_blank" rel="noopener">${esc(LK[k][0])} ↗</a>`:"";
+
+/* ---------- 오늘 ---------- */
+function rToday(){
+  const s=curSlot(), t=today();
+  $("nowWhen").textContent = `${PER[s.p].n} · ${fmtD(s.a)}~${fmtD(s.b)} · 오늘 ${t.getMonth()+1}월 ${t.getDate()}일`;
+  $("nowTitle").textContent = s.n;
+  const list = all().filter(x=>x.s===s.id);
+  const left = list.filter(x=>!S.done[x.id]).length;
+  $("nowSub").textContent = left?`이번 기간 업무 ${list.length}개 중 ${left}개 남았습니다. 4% 업무부터 하세요.`:"이번 기간 업무를 모두 마쳤습니다. 다음 기간을 미리 시작해도 좋습니다.";
+  $("nowList").innerHTML = list.sort((a,b)=>(S.done[a.id]?1:0)-(S.done[b.id]?1:0)||(b.k-a.k)).map(taskLi).join("");
+  $("allPct").textContent = pct(all())+"%";
+  $("perProg").innerHTML = Object.entries(PER).map(([p,v])=>{const a=all().filter(x=>SLOT[x.s]?.p===p);const n=pct(a);return `<div class="prow"><span>${v.n}</span><div class="bar"><i style="width:${n}%"></i></div><b>${n}%</b></div>`}).join("");
+  const di=(t.getDay()+6)%7, wk=ymd(monday(t));
+  $("todayRoutine").innerHTML = `<div class="daybox"><b>${ROUTINE[di][0]}요일</b></div>`+ROUTINE[di][1].map((b,i)=>{const id=`${wk}|${di}|${i}`;const on=!!S.rt[id];return `<div class="blk">${`<button class="ck${on?" on":""}" data-rt="${id}" aria-pressed="${on}" aria-label="${esc(b[0])} 완료 표시"></button>`}<div>${esc(b[0])}<em>${esc(b[1])}</em></div></div>`}).join("");
+  $("chProg").innerHTML = Object.entries(CH).map(([k,v])=>{const a=all().filter(x=>x.c.includes(k));const n=pct(a);return `<div class="prow" style="grid-template-columns:7.5em minmax(0,1fr) 3.4em"><span>${v.n}</span><div class="bar" style="--c:${v.c}"><i style="width:${n}%"></i></div><b>${n}%</b></div>`}).join("");
+  const four = all().filter(x=>x.k&&!S.done[x.id]).sort((a,b)=>pd(SLOT[a.s].a)-pd(SLOT[b.s].a)).slice(0,6);
+  $("fourList").innerHTML = four.length?four.map(taskLi).join(""):'<li class="muted">남은 4% 업무가 없습니다.</li>';
+}
+
+/* ---------- 보드 ---------- */
+function rBoard(){
+  const per = S.per || curSlot().p;
+  $("ptabs").innerHTML = Object.entries(PER).map(([p,v])=>{const a=all().filter(x=>SLOT[x.s]?.p===p);return `<button data-per="${p}" class="${p===per?"on":""}">${v.n} · ${pct(a)}%<small>${esc(v.d)}</small></button>`}).join("");
+  $("filters").innerHTML = Object.entries(CH).map(([k,v])=>`<button class="fb${S.fch.includes(k)?" on":""}" data-fch="${k}" style="--c:${v.c}">${esc(v.n)}</button>`).join("")
+    + `<select id="ffSel" aria-label="단계 필터"><option value="">모든 단계</option>${FZ.map((f,i)=>`<option value="${i}" ${String(S.ff)===String(i)?"selected":""}>${esc(f.p)} ${esc(f.t)}</option>`).join("")}</select>`
+    + `<button class="fb${S.f4?" on":""}" data-tog="f4" style="--c:var(--acc)">4% 업무만</button><button class="fb${S.hide?" on":""}" data-tog="hide">완료 숨기기</button>`;
+  const cs = curSlot().id;
+  const ok = t=>(!S.fch.length||t.c.some(c=>S.fch.includes(c)))&&(S.ff===""||String(t.f)===String(S.ff))&&(!S.f4||t.k)&&(!S.hide||!S.done[t.id]);
+  let shown=0;
+  $("cols").innerHTML = PER[per].slots.map(([id,n,a,b])=>{
+    const ts = all().filter(t=>t.s===id); const vis = ts.filter(ok); shown+=vis.length;
+    return `<div class="col${id===cs?" cur":""}"><h3>${esc(n)}</h3><div class="rng">${fmtD(a)} ~ ${fmtD(b)} · ${ts.filter(t=>S.done[t.id]).length}/${ts.length} 완료</div>
+      ${vis.map(t=>`<div class="card${S.done[t.id]?" done":""}">${ckBtn(t.id,!!S.done[t.id],t.t)}<div class="tt${S.done[t.id]?" done":""}"><button data-open="${esc(t.id)}">${esc(t.t)}</button><div class="meta">${chips(t)}</div></div></div>`).join("")||'<p class="muted sm">조건에 맞는 업무가 없습니다.</p>'}
+      <button class="add" data-add="${id}">+ 업무 추가</button></div>`}).join("");
+  $("boardCount").textContent = `${shown}개 표시 중 · 전체 ${all().length}개`;
+}
+
+/* ---------- 상세 ---------- */
+function openT(id){
+  const t=tById(id); if(!t) return;
+  const sub=S.sub[id]||[];
+  const sl=SLOT[t.s];
+  $("dbody").innerHTML = `<div class="meta" style="display:flex;flex-wrap:wrap;gap:5px">${chips(t)}</div>
+    <h2>${esc(t.t)}</h2>
+    <div class="muted sm">${esc(PER[sl.p].n)} · ${esc(sl.n)} · ${fmtD(sl.a)}~${fmtD(sl.b)}</div>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ${S.done[id]?"ghost":"acc"}" data-ck="${esc(id)}">${S.done[id]?"완료 취소":"완료로 표시"}</button>${t.f!=null&&FZ[t.f]?`<a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="${VCL}c${t.f}" target="_blank" rel="noopener">교재 ${esc(FZ[t.f].p)} 복습 ↗</a>`:""}</div>
+    ${t.st&&t.st.length?`<h4>실행 단계</h4><ul class="steps">${t.st.map((x,i)=>`<li class="${sub[i]?"done":""}"><button class="ck${sub[i]?" on":""}" data-sub="${esc(id)}|${i}" aria-pressed="${!!sub[i]}" aria-label="${i+1}단계 완료 표시"></button><span>${esc(x)}</span></li>`).join("")}</ul>`:""}
+    ${t.o?`<h4>산출물</h4><div class="kbox">${esc(t.o)}</div>`:""}
+    ${t.m?`<h4>측정 지표</h4><div class="kbox">${esc(t.m)}</div>`:""}
+    ${FZ[t.f]?`<h4>교재 원칙 — ${esc(FZ[t.f].t)}</h4><div class="kbox">${esc(FZ[t.f].k)}</div>`:""}
+    ${t.l&&t.l.length?`<h4>바로가기</h4><div class="links">${t.l.map(linkA).join("")}</div>`:""}
+    <h4>메모</h4><textarea id="memo" data-memo="${esc(id)}" placeholder="진행 상황, 링크, 결과 숫자를 적어 두세요">${esc(S.memo[id]||"")}</textarea>
+    ${t.custom?`<div style="margin-top:12px"><button class="btn ghost" data-del="${esc(id)}">이 업무 삭제</button></div>`:""}`;
+  $("drawer").classList.add("on"); $("scrim").classList.add("on"); $("dx").focus();
+}
+function openAdd(slot){
+  $("dbody").innerHTML = `<h2>업무 추가</h2><div class="muted sm">${esc(SLOT[slot].n)}</div>
+    <label class="f" for="nT">업무 제목</label><input type="text" id="nT" placeholder="예) 스페인어 여행 회화 릴스 5편">
+    <label class="f" for="nF">단계</label><select id="nF">${FZ.map((f,i)=>`<option value="${i}">${esc(f.p)} ${esc(f.t)}</option>`).join("")}</select>
+    <label class="f">채널</label><div class="filters" id="nC" style="margin:0">${Object.entries(CH).map(([k,v])=>`<button class="fb" data-nc="${k}" style="--c:${v.c}" aria-pressed="false">${esc(v.n)}</button>`).join("")}</div>
+    <label class="f"><input type="checkbox" id="nK" style="width:auto"> 원장님이 직접 할 4% 업무</label>
+    <label class="f" for="nS">실행 단계 (한 줄에 하나)</label><textarea id="nS"></textarea>
+    <div style="margin-top:14px"><button class="btn acc" data-save="${slot}">추가하기</button></div><div class="note" id="nMsg"></div>`;
+  $("drawer").classList.add("on"); $("scrim").classList.add("on"); $("nT").focus();
+}
+function closeD(){ $("drawer").classList.remove("on"); $("scrim").classList.remove("on"); }
+
+/* ---------- 퍼널 ---------- */
+function rFunnel(){
+  $("flow").innerHTML = [["숏폼 · 블로그 검색","틱톡·릴스·쇼츠, 네이버 검색"],["옵트인 페이지","무료 PDF ↔ 이메일"],["감사 페이지","대부 오퍼 공개"],["매직 랜턴 7통","이메일 + 유튜브 영상"],["무료 레벨 진단 상담","사전 설문 → 30분"],["수강 신청 · 결제","신청 폼 → 결제선생"],["수업 · 후기 · 추천","출석부 → 후기 → 콘텐츠"]].map((x,i)=>`<div><span>${i+1}</span><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("");
+  $("temp").innerHTML = [["#2f6fa8","콜드 — 나를 모름","틱톡 · 릴스 · 쇼츠 → 질문형 훅으로 깨우고 무료 자료로 안내. 판매 금지."],["#c27a12","웜 — 알지만 확신 없음","유튜브 롱폼 · 블로그 · 매직 랜턴 이메일 → 단계별 무료 가치로 신뢰."],["#b8321b","핫 — 이미 관계가 있음","뉴스레터 · 상담 · 기존 수강생 → 대부 오퍼, 추천, 연장."]].map(x=>`<div style="background:${x[0]}"><b>${esc(x[1])}</b><p>${esc(x[2])}</p></div>`).join("");
+  $("fzList").innerHTML = FZ.map((f,i)=>{const a=all().filter(t=>t.f===i);const n=pct(a);return `<div class="fz"><div class="n">${esc(f.n)}<small>${esc(f.p)}</small></div><div><h3>${esc(f.t)}</h3><p>${esc(f.k)}</p><div class="ap">다인에듀 적용 — ${esc(f.a)}</div></div><div class="r"><div class="bar"><i style="width:${n}%"></i></div><div style="margin-top:6px">${a.filter(t=>S.done[t.id]).length}/${a.length} 완료</div><a href="#board" data-ff="${i}">업무 보기 →</a></div></div>`}).join("");
+}
+
+/* ---------- 채널 ---------- */
+function rChannels(){
+  $("chs").innerHTML = CHHUB.map(h=>{const c=CH[h.k];const a=all().filter(t=>t.c.includes(h.k));const n=pct(a);return `<div class="chc" style="--c:${c.c}"><div class="hd"><h3>${esc(c.n)}</h3><p>${esc(h.role)}</p></div><div class="bd">
+    <dl><dt>트래픽 온도</dt><dd>${esc(h.temp)}</dd><dt>발행 주기</dt><dd>${esc(h.freq)}</dd><dt>연결 방법</dt><dd>${esc(h.con)}</dd><dt>핵심 지표</dt><dd>${esc(h.kpi)}</dd></dl>
+    <div style="margin-top:12px;font-weight:700;font-size:14.5px">바로 쓸 주제</div><ul>${h.idea.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="links">${h.links.map(linkA).join("")}</div>
+    <div class="pg"><span>관련 업무</span><div class="bar" style="--c:${c.c}"><i style="width:${n}%"></i></div><b>${a.filter(t=>S.done[t.id]).length}/${a.length}</b></div>
+    <a href="#board" data-fch1="${h.k}" style="display:inline-block;margin-top:10px;font-weight:600;color:var(--acc)">이 채널 업무만 보기 →</a></div></div>`}).join("");
+}
+
+/* ---------- 루틴 ---------- */
+let wkOff = 0;
+function rRoutine(){
+  const m = monday(today()); m.setDate(m.getDate()+wkOff*7); const wk=ymd(m);
+  const end = new Date(m); end.setDate(end.getDate()+6);
+  let done=0,tot=0;
+  const td = ymd(today());
+  $("week").innerHTML = ROUTINE.map((d,di)=>{const dd=new Date(m);dd.setDate(dd.getDate()+di);
+    return `<div class="day${ymd(dd)===td?" td":""}"><h3>${d[0]}요일<span>${dd.getMonth()+1}.${dd.getDate()}</span></h3>${d[1].map((b,i)=>{const id=`${wk}|${di}|${i}`;const on=!!S.rt[id];tot++;if(on)done++;return `<div class="blk"><button class="ck${on?" on":""}" data-rt="${id}" aria-pressed="${on}" aria-label="${esc(b[0])} 완료 표시"></button><div>${esc(b[0])}<em>${esc(b[1])}</em></div></div>`}).join("")}</div>`}).join("");
+  $("wkLabel").textContent = `${m.getMonth()+1}.${m.getDate()} ~ ${end.getMonth()+1}.${end.getDate()} · 실행률 ${Math.round(done/tot*100)}%`;
+  const tp = S.topic[wk]||"";
+  $("topicIn").value = tp; $("topicIn").dataset.wk = wk;
+  $("topicShow").textContent = tp||"아직 정하지 않았습니다";
+  $("outs").innerHTML = OSMU.map(o=>`<div style="--c:${CH[o[0]].c}"><b>${esc(o[1])}</b>${esc(o[2])}</div>`).join("");
+}
+
+/* ---------- 도구 ---------- */
+function rTools(){
+  document.querySelectorAll("#tsel button").forEach(b=>b.classList.toggle("on",b.dataset.t===S.tool));
+  document.querySelectorAll(".tool").forEach(t=>t.classList.toggle("on",t.id==="t-"+S.tool));
+  $("segSel").innerHTML = SEG.map(s=>`<button data-seg="${s.k}" class="${s.k===S.seg?"on":""}">${s.k} · ${esc(s.n)}</button>`).join("");
+  $("dreamF").innerHTML = DQ.map(q=>{const id=`dq_${S.seg}_${q[0]}`;return `<div><label class="f" for="${id}">${esc(q[1])}</label><textarea id="${id}" data-canv="${id}" placeholder="${esc(q[2][S.seg])}">${esc(S.canv[id]||"")}</textarea></div>`}).join("");
+  $("offerF").innerHTML = OF.map(q=>{const id=`of_${q[0]}`;return `<div><label class="f" for="${id}">${esc(q[1])}</label><textarea id="${id}" data-canv="${id}" placeholder="${esc(q[2])}">${esc(S.canv[id]||"")}</textarea></div>`}).join("");
+  ["h_res","h_fear","h_time","h_num","h_prob","h_sol","u_fee","u_mon","u_cost","u_ad","u_clk","u_opt","u_call","u_close","tv_inc","tv_hr","tv_task"].forEach(id=>{if(S.canv[id]!=null)$(id).value=S.canv[id]});
+  head(); unit(); tv();
+  $("mails").innerHTML = MAILS.map((m,i)=>`<div class="mail"><div class="d">${i+1}통 · ${esc(m[0])}</div><b>제목: ${esc(m[1])}</b><p>${esc(m[2])}</p><button class="btn ghost" style="margin-top:8px;min-height:38px;padding:6px 12px" data-copy="mail${i}">복사</button></div>`).join("");
+}
+const v = id=>$(id).value.trim();
+const num = id=>Number($(id).value)||0;
+function head(){
+  const r=v("h_res")||"스페인어로 자기소개를 술술 하기", f=v("h_fear")||"문법책만 붙잡다 포기하는 것", t=v("h_time")||"90일", n=v("h_num")||"7", p=v("h_prob")||"스페인어 독학이 막막하세요", s=v("h_sol")||"0→A1 로드맵";
+  const h=[`드디어! ${f} 없이 ${t} 안에 ${r}`,`${n}가지 방법으로 ${f} 없이 ${r}`,`${p}? 다인에듀 ${s}로 ${t} 안에 ${r}`,`현지 10년 강사가 알려 주는, ${t} 안에 ${r}하는 ${n}단계`];
+  $("headOut").innerHTML = h.map((x,i)=>`<li>${esc(x)} <button class="btn ghost" style="min-height:34px;padding:4px 10px;margin-left:6px" data-copyt="${i}">복사</button></li>`).join("");
+  $("headOut").dataset.h = JSON.stringify(h);
+}
+function unit(){
+  const fee=num("u_fee"),mon=num("u_mon"),cost=num("u_cost")/100,ad=num("u_ad"),clk=num("u_clk"),o=num("u_opt")/100,c=num("u_call")/100,cl=num("u_close")/100;
+  const ltv=fee*mon*(1-cost); const leads=clk*o; const calls=leads*c; const pays=calls*cl; const cpa=pays>0?ad/pays:0; const cpl=leads>0?ad/leads:0;
+  $("unitOut").innerHTML = [["고객 1명 이익 (LTV)",won(ltv)],["허용 CPA (손익분기)",won(ltv)],["예상 옵트인",Math.round(leads)+"명"],["옵트인당 비용",won(cpl)],["예상 상담",calls.toFixed(1)+"건"],["예상 결제",pays.toFixed(1)+"명"],["실제 CPA",pays>0?won(cpa):"—"],["광고 ROI",pays>0?Math.round((pays*ltv-ad)/Math.max(ad,1)*100)+"%":"—"]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+  const vv=$("unitV");
+  if(!pays){vv.textContent="결제가 0명으로 계산됩니다. 전환율과 클릭 수를 확인하세요.";vv.style.color="var(--mute)"}
+  else if(cpa<ltv*0.5){vv.textContent="CPA가 LTV의 절반 아래입니다 — 예산을 늘려도 되는 채널입니다.";vv.style.color="var(--ok)"}
+  else if(cpa<ltv){vv.textContent="손익분기 안쪽입니다 — 유지하면서 옵트인·상담 전환율을 먼저 올리세요.";vv.style.color="#c27a12"}
+  else {vv.textContent="CPA가 LTV보다 큽니다 — 광고를 멈추고 오퍼·옵트인 페이지부터 고치세요.";vv.style.color="var(--acc)"}
+}
+function tv(){
+  const inc=num("tv_inc"),hr=Math.max(num("tv_hr"),1),tk=num("tv_task");const rate=inc/hr;const loss=rate-tk;
+  $("tvOut").innerHTML = [["내 시급",won(rate)],["위임 후보 시급",won(tk)],[loss>0?"직접 하면 시간당 손실":"직접 해도 되는 업무",loss>0?won(loss):"위임 불필요"]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+}
+
+/* ---------- KPI ---------- */
+function kWeek(){ const d=$("kDate").value?pd($("kDate").value):today(); return ymd(monday(d)); }
+function rKpi(){
+  if(!$("kDate").value) $("kDate").value = ymd(today());
+  const wk=kWeek(); const e=new Date(pd(wk)); e.setDate(e.getDate()+6);
+  $("kWeekLbl").textContent = `${fmtD(wk)} ~ ${e.getMonth()+1}.${e.getDate()}`;
+  const r=S.kpi[wk]||{};
+  $("kForm").innerHTML = KF.map(f=>`<div><label class="f" for="k_${f[0]}">${esc(f[1])}</label><input type="number" min="0" id="k_${f[0]}" data-kf="${f[0]}" value="${r[f[0]]??""}"></div>`).join("");
+  const keys = Object.keys(S.kpi).sort();
+  const t=today(); const mk=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}`;
+  const mrev = keys.filter(k=>k.slice(0,7)===mk).reduce((s,k)=>s+(Number(S.kpi[k].rev)||0),0);
+  $("mRev").textContent = won(mrev); const mp=Math.min(100,Math.round(mrev/GOAL*100)); $("mPct").textContent=mp+"%"; $("mBar").style.width=mp+"%";
+  const last = keys.slice(-8); const mx=Math.max(GOAL/4,...last.map(k=>Number(S.kpi[k].rev)||0));
+  $("wbars").innerHTML = last.length?last.map(k=>{const x=Number(S.kpi[k].rev)||0;return `<div><span>${fmtD(k)} 주</span><div class="bar"><i style="width:${x/mx*100}%"></i></div><span>${won(x)}</span></div>`}).join("")+`<p class="note">주간 목표 참고선: 약 ${won(GOAL/4.3)} (월 1,000만원 ÷ 4.3주)</p>`:'<p class="muted sm" style="margin-top:12px">아직 기록이 없습니다. 오른쪽에 이번 주 숫자를 입력하세요.</p>';
+  $("kTable").innerHTML = `<thead><tr><th>주 (월요일)</th>${KF.map(f=>`<th>${esc(f[1].replace(/ \(.*\)/,""))}</th>`).join("")}<th>상담→결제</th></tr></thead><tbody>${keys.slice().reverse().map(k=>{const x=S.kpi[k];const cv=x.call>0?Math.round((x.pay||0)/x.call*100)+"%":"—";return `<tr><td>${esc(k)}</td>${KF.map(f=>`<td>${x[f[0]]!=null&&x[f[0]]!==""?Number(x[f[0]]).toLocaleString("ko-KR"):"—"}</td>`).join("")}<td>${cv}</td></tr>`}).join("")||`<tr><td colspan="${KF.length+2}" class="muted">기록 없음</td></tr>`}</tbody>`;
+}
+
+/* ---------- 라우터 ---------- */
+const VIEWS = {today:rToday,board:rBoard,funnel:rFunnel,channels:rChannels,routine:rRoutine,tools:rTools,kpi:rKpi};
+function route(){
+  const h=(location.hash||"").replace("#","");const v2=VIEWS[h]?h:"today";
+  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v2));
+  document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v2));
+  VIEWS[v2]();
+}
+function refresh(){ const h=(location.hash||"").replace("#","");(VIEWS[h]||rToday)(); }
+
+/* ---------- 이벤트 ---------- */
+async function copyText(s,btn){ try{ await navigator.clipboard.writeText(s); if(btn){const o=btn.textContent;btn.textContent="복사됨";setTimeout(()=>btn.textContent=o,1400)} }catch(e){ if(btn) btn.textContent="복사 실패 — 직접 선택하세요"; } }
+document.addEventListener("click",e=>{
+  const g=s=>e.target.closest(s);
+  let b;
+  if(b=g("[data-ck]")){const id=b.dataset.ck;S.done[id]=!S.done[id];if(!S.done[id])delete S.done[id];save();refresh();if($("drawer").classList.contains("on")&&$("dbody").querySelector("[data-memo]")?.dataset.memo===id)openT(id);return}
+  if(b=g("[data-open]")){openT(b.dataset.open);return}
+  if(b=g("[data-sub]")){const [id,i]=b.dataset.sub.split("|");const a=S.sub[id]||[];a[+i]=!a[+i];S.sub[id]=a;const t=tById(id);if(t&&t.st&&t.st.every((_,j)=>a[j]))S.done[id]=true;save();openT(id);refresh();return}
+  if(b=g("[data-rt]")){const id=b.dataset.rt;S.rt[id]=!S.rt[id];if(!S.rt[id])delete S.rt[id];save();refresh();return}
+  if(b=g("[data-per]")){S.per=b.dataset.per;save();rBoard();return}
+  if(b=g("[data-fch]")){const k=b.dataset.fch;S.fch=S.fch.includes(k)?S.fch.filter(x=>x!==k):S.fch.concat(k);save();rBoard();return}
+  if(b=g("[data-tog]")){const k=b.dataset.tog;S[k]=!S[k];save();rBoard();return}
+  if(b=g("[data-ff]")){S.ff=b.dataset.ff;S.fch=[];S.per=null;save();return}
+  if(b=g("[data-fch1]")){S.fch=[b.dataset.fch1];S.ff="";save();return}
+  if(b=g("[data-add]")){openAdd(b.dataset.add);return}
+  if(b=g("[data-nc]")){b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"));return}
+  if(b=g("[data-save]")){const t=v("nT");if(!t){$("nMsg").textContent="업무 제목을 입력하세요.";return}
+    const c=[...document.querySelectorAll("[data-nc].on")].map(x=>x.dataset.nc);
+    const nt={id:"c"+Date.now().toString(36),s:b.dataset.save,f:+$("nF").value,c:c.length?c:["crm"],k:$("nK").checked,t,st:$("nS").value.split("\n").map(x=>x.trim()).filter(Boolean),o:"",m:"",l:[],custom:true};
+    S.custom.push(nt);S.per=SLOT[nt.s].p;save();closeD();refresh();return}
+  if(b=g("[data-del]")){const id=b.dataset.del;if(b.dataset.sure){S.custom=S.custom.filter(x=>x.id!==id);delete S.done[id];delete S.memo[id];delete S.sub[id];save();closeD();refresh()}else{b.dataset.sure=1;b.textContent="한 번 더 누르면 삭제됩니다"}return}
+  if(b=g("#tsel button")){S.tool=b.dataset.t;save();rTools();return}
+  if(b=g("[data-seg]")){S.seg=b.dataset.seg;save();rTools();return}
+  if(b=g("[data-copyt]")){const h=JSON.parse($("headOut").dataset.h||"[]");copyText(h[+b.dataset.copyt]||"",b);return}
+  if(b=g("[data-copy]")){const m=MAILS[+b.dataset.copy.slice(4)];copyText(`제목: ${m[1]}\n\n${m[2]}`,b);return}
+  if(b=g("#dx")||g("#scrim")){closeD();return}
+  if(b=g("#wkPrev")){wkOff--;rRoutine();return}
+  if(b=g("#wkNext")){wkOff++;rRoutine();return}
+  if(b=g("#wkNow")){wkOff=0;rRoutine();return}
+  if(b=g("#bkCopy")){const s=JSON.stringify(S);$("bkText").value=s;copyText(s,b);$("bkMsg").textContent="백업 텍스트를 복사했습니다. 메모장이나 메일에 붙여 보관하세요.";return}
+  if(b=g("#bkLoad")){try{const x=JSON.parse($("bkText").value);if(!x||typeof x!=="object"||!x.done)throw 0;load(x);save();$("bkMsg").textContent="불러왔습니다.";refresh()}catch(err){$("bkMsg").textContent="백업 형식이 맞지 않습니다. 복사한 텍스트 전체를 붙여 넣으세요."}return}
+  if(b=g("#bkReset")){if(b.dataset.sure){S=JSON.parse(JSON.stringify(blank));save();b.textContent="모든 기록 초기화";delete b.dataset.sure;$("bkMsg").textContent="초기화했습니다.";refresh()}else{b.dataset.sure=1;b.textContent="정말 초기화할까요? 한 번 더 누르기";$("bkMsg").textContent="체크·메모·KPI가 모두 지워집니다. 먼저 백업 복사를 권합니다."}return}
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.memo){S.memo[t.dataset.memo]=t.value;save();return}
+  if(t.dataset.canv){S.canv[t.dataset.canv]=t.value;save();return}
+  if(t.dataset.kf){const wk=kWeek();S.kpi[wk]=S.kpi[wk]||{};S.kpi[wk][t.dataset.kf]=t.value===""?"":Number(t.value);save();const k=t.id;rKpi();const n=$(k);if(n)n.focus();return}
+  if(t.id==="topicIn"){S.topic[t.dataset.wk]=t.value;$("topicShow").textContent=t.value||"아직 정하지 않았습니다";save();return}
+  if(t.closest("#t-head")){S.canv[t.id]=t.value;save();head();return}
+  if(t.closest("#t-unit")){S.canv[t.id]=t.value;save();unit();return}
+  if(t.closest("#t-time")){S.canv[t.id]=t.value;save();tv();return}
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="ffSel"){S.ff=e.target.value;save();rBoard()}
+  if(e.target.id==="kDate"){rKpi()}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
+addEventListener("hashchange",route);
+addEventListener("claude:export",e=>e.detail?.setRows?.("#cols",all().map(t=>({"기간":PER[SLOT[t.s].p].n,"구간":SLOT[t.s].n,"단계":FZ[t.f]?.p||"","업무":t.t,"채널":t.c.map(c=>CH[c]?.n||c).join(", "),"4% 직접":t.k?"예":"","완료":S.done[t.id]?"완료":"","실행 단계":(t.st||[]).join(" / "),"산출물":t.o||"","측정":t.m||"","메모":S.memo[t.id]||""}))));
+
+const start = d=>{ load(d); route(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
